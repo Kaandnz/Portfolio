@@ -5,6 +5,7 @@ import "../globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import MotionProvider from "@/components/ui/MotionProvider";
 import { languageFromSegments, languagePaths, languageRedirectScript } from "@/lib/i18n";
+import { scrollRestoreScript } from "@/lib/scrollAnchor";
 
 // latin-ext carries the Turkish glyphs (ğ, ş, ı, İ, ö, ü, ç)
 const inter = Inter({
@@ -31,13 +32,13 @@ const meta = {
   tr: {
     title: "Kağan Deniz — Full Stack Geliştirici",
     description:
-      "Kağan Deniz, İstanbul'da Full Stack Geliştirici. Düzey'de .NET Core / C# ve Java Spring Boot ile B2B, e-ticaret ve rota optimizasyonu sistemleri; kendi zamanında WebRTC, yapay zekâ, Android ve macOS ürünleri.",
+      "Ben Kağan Deniz, İstanbul'da Full Stack Geliştiriciyim. Düzey'de .NET Core / C# ve Java Spring Boot ile B2B, e-ticaret ve rota optimizasyonu sistemleri geliştiriyorum; kendi zamanımda WebRTC, yapay zekâ, Android ve macOS üzerinde ürünler yayınlıyorum.",
     locale: "tr_TR",
   },
   en: {
     title: "Kağan Deniz — Full Stack Developer",
     description:
-      "Portfolio of Kağan Deniz, Full Stack Developer in Istanbul. Builds B2B, e-commerce and route optimization systems at Düzey with .NET Core / C# and Java Spring Boot, plus personal products across WebRTC, AI, Android and macOS.",
+      "I'm Kağan Deniz, a Full Stack Developer in Istanbul. I build B2B, e-commerce and route optimization systems at Düzey with .NET Core / C# and Java Spring Boot, and ship my own products across WebRTC, AI, Android and macOS.",
     locale: "en_US",
   },
 } as const;
@@ -88,6 +89,8 @@ export default async function RootLayout({ children, params }: LayoutParams & { 
         <LanguageProvider language={lang}>
           <MotionProvider>{children}</MotionProvider>
         </LanguageProvider>
+        {/* After the page markup so it can measure it: puts a reader who just switched language back in place before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: scrollRestoreScript }} />
       </body>
     </html>
   );

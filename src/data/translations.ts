@@ -68,7 +68,7 @@ export const translations = {
     projects: {
       heading1: "İşte ve kendi adıma",
       heading2: "geliştirdiklerim",
-      workSubtitle: "Düzey bünyesinde geliştirilen ve üretimde çalışan kurumsal B2B, e-ticaret ve rota optimizasyonu sistemleri.",
+      workSubtitle: "Düzey'de geliştirilmesinde yer aldığım, canlıda çalışan kurumsal B2B, e-ticaret ve rota optimizasyonu sistemleri.",
       subtitle: "Tarayıcıda çalışan SQL ve kimya laboratuvarlarından P2P WebRTC iletişim platformuna, Android ve macOS uygulamalarına.",
       filterAll: "Tümü",
       filterWebAi: "Web & AI",
@@ -122,7 +122,7 @@ export const translations = {
     footer: {
       role: "Full Stack Geliştirici",
       rights: "Tüm hakları saklıdır.",
-      builtWith: "Next.js 16, TypeScript & Tailwind CSS ile geliştirildi",
+      builtWith: "Bu siteyi Next.js 16, TypeScript ve Tailwind CSS ile geliştirdim",
       backToTop: "Yukarı çık",
     },
   },
@@ -180,7 +180,7 @@ export const translations = {
       heading1: "Enterprise work at Düzey,",
       heading2: "range in my own products",
       description:
-        "Information Systems Engineering graduate. At Düzey I build B2B, e-commerce and route optimization systems; at D&R I worked on data pipelines and CI/CD.",
+        "I'm an Information Systems Engineering graduate. At Düzey I build B2B, e-commerce and route optimization systems; at D&R I worked on data pipelines and CI/CD.",
       statYears: "~2 Years",
       statYearsLabel: "Professional Exp.",
       statEnterpriseLabel: "Enterprise Systems",
@@ -195,7 +195,7 @@ export const translations = {
     projects: {
       heading1: "Built at work",
       heading2: "and on my own",
-      workSubtitle: "Production B2B, e-commerce and fleet route optimization platforms built at Düzey.",
+      workSubtitle: "Production B2B, e-commerce and fleet route optimization platforms I've helped build at Düzey.",
       subtitle: "From browser-native SQL & chemistry engines to P2P WebRTC communication and native Android and macOS tools.",
       filterAll: "All",
       filterWebAi: "Web & AI",
@@ -249,7 +249,7 @@ export const translations = {
     footer: {
       role: "Full Stack Developer",
       rights: "All rights reserved.",
-      builtWith: "Built with Next.js 16, TypeScript & Tailwind CSS",
+      builtWith: "I built this site with Next.js 16, TypeScript & Tailwind CSS",
       backToTop: "Back to top",
     },
   },

@@ -10,7 +10,8 @@ import { pick } from "@/lib/i18n";
 import ProjectShot from "@/components/projects/ProjectShot";
 import HeroContact from "./HeroContact";
 
-const showcaseIds = ["duzey-route-opt", "duzey-sfa-b2b", "dailyrota", "squadvoice"] as const;
+// SquadVoice stays ahead of Rota here too, matching the own-products order in portfolioData.ts.
+const showcaseIds = ["duzey-route-opt", "duzey-sfa-b2b", "squadvoice", "dailyrota"] as const;
 
 const tabShortLabel: Record<(typeof showcaseIds)[number], { tr: string; en: string }> = {
   "duzey-route-opt": { tr: "Filo & Rota · Düzey", en: "Fleet & Route · Düzey" },

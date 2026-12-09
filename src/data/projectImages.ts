@@ -92,8 +92,8 @@ export const projectImages: Record<string, ProjectImage> = {
     height: 1000,
     shape: "landscape",
     alt: {
-      tr: "Koi Theme: Mac masaüstünde koi göleti, menü çubuğu menüsü ve ayarlar penceresi",
-      en: "Koi Theme: koi pond on the Mac desktop, menu bar menu and settings window",
+      tr: "Koi Theme, WP Hub'ın ilk sürümü: Mac masaüstünde parlayan koi göleti, menü çubuğu menüsü ve ayarlar penceresi",
+      en: "Koi Theme, the first version of WP Hub: glowing koi pond on the Mac desktop, menu bar menu and settings window",
     },
   },
   nodoomscroll: {

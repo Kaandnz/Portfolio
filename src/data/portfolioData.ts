@@ -83,8 +83,8 @@ export const projectsData: ProjectItem[] = [
       en: "Order, customer, pricing and discount management on nopCommerce, with payment systems and SAP / Panorama integrations.",
     },
     description: {
-      tr: "C# ve ASP.NET Core kullanılarak nopCommerce altyapısı üzerine geliştirilen; sipariş, müşteri, fiyat ve indirim yönetimi ile SAP ve Panorama entegrasyonlarını kapsayan kurumsal B2B platformu ve ödeme sistemleri entegrasyonlu Düzey e-ticaret altyapısı.",
-      en: "Enterprise B2B and e-commerce platforms built on nopCommerce with C# and ASP.NET Core. Covers order processing, customer pricing, tiered discount rules, payment system integrations, and SAP/Panorama synchronization.",
+      tr: "Düzey'de C# ve ASP.NET Core ile nopCommerce altyapısı üzerinde çalıştığım iki sistem: sipariş, müşteri, fiyat ve indirim yönetimiyle SAP ve Panorama entegrasyonlarını kapsayan kurumsal B2B platformu ve ödeme sistemleri entegrasyonlu Düzey e-ticaret altyapısı.",
+      en: "Enterprise B2B and e-commerce platforms I work on at Düzey, built on nopCommerce with C# and ASP.NET Core. They cover order processing, customer pricing, tiered discount rules, payment system integrations, and SAP/Panorama synchronization.",
     },
     technologies: [".NET Core", "C#", "ASP.NET Core", "nopCommerce", "MS SQL Server", "Payment Systems", "SAP", "Panorama", "RESTful APIs"],
     liveUrl: "https://www.duzeymarket.com/",
@@ -100,8 +100,8 @@ export const projectsData: ProjectItem[] = [
         en: "Keeping customer-specific pricing and discount matrices, complex payment systems, and SAP/Panorama stock and order synchronization working correctly together.",
       },
       solution: {
-        tr: "nopCommerce çekirdeği kurumsal ihtiyaçlara göre özelleştirildi; güvenli ödeme altyapıları, Panorama ve SAP veri hatları bağlandı; Onay Yönetim Sistemi API'leri ile operasyonel süreçler otomatikleştirildi.",
-        en: "Customized the nopCommerce core for business needs, connected secure payment systems and Panorama and SAP data lines, and automated operational processes with Approval Management APIs.",
+        tr: "nopCommerce çekirdeğini kurumsal ihtiyaçlara göre özelleştirdim; güvenli ödeme altyapılarını, Panorama ve SAP veri hatlarını bağladım; Onay Yönetim Sistemi API'leriyle operasyonel süreçleri otomatikleştirdim.",
+        en: "I customized the nopCommerce core for business needs, connected secure payment systems and Panorama and SAP data lines, and automated operational processes with Approval Management APIs.",
       },
       keyFeatures: {
         tr: [
@@ -144,8 +144,8 @@ export const projectsData: ProjectItem[] = [
       en: "Map-based route planning and vehicle and driver management, with distribution management and reporting through SAP and Panorama integrations.",
     },
     description: {
-      tr: "Angular, Java Spring Boot ve PostgreSQL ile geliştirilen; rota optimizasyonu, harita üzerinden planlama, araç ve sürücü yönetimi sunan web uygulaması. SAP ve Panorama entegrasyonlarıyla dağıtım süreçlerinin yönetimini ve raporlanmasını sağlar.",
-      en: "Enterprise fleet logistics and route optimization web application built with Angular, Java Spring Boot, and PostgreSQL. Offers route optimization, map-based planning, and vehicle and driver management, with distribution management and reporting through SAP and Panorama integrations.",
+      tr: "Düzey'de Angular, Java Spring Boot ve PostgreSQL ile geliştirdiğim; rota optimizasyonu, harita üzerinden planlama, araç ve sürücü yönetimi sunan web uygulaması. SAP ve Panorama entegrasyonlarıyla dağıtım süreçlerinin yönetimini ve raporlanmasını sağlıyor.",
+      en: "An enterprise fleet logistics and route optimization web application I develop at Düzey with Angular, Java Spring Boot, and PostgreSQL. It offers route optimization, map-based planning, and vehicle and driver management, with distribution management and reporting through SAP and Panorama integrations.",
     },
     technologies: ["Java Spring Boot", "Angular", "PostgreSQL", "SAP Integration", "Panorama", "RESTful APIs", "Docker"],
     liveUrl: "https://duzey.com.tr",
@@ -162,8 +162,8 @@ export const projectsData: ProjectItem[] = [
         en: "Ordering changing delivery stops on a map against distance and operational constraints, and keeping the result in sync with SAP and Panorama.",
       },
       solution: {
-        tr: "Java Spring Boot ve PostgreSQL ile rota optimizasyon servisleri geliştirildi; Angular ile harita tabanlı interaktif yönetim panosu kurgulandı ve çift yönlü SAP/Panorama entegrasyonları kuruldu.",
-        en: "Built route calculation backend services with Java Spring Boot and PostgreSQL, an Angular map-based management dashboard, and bidirectional SAP/Panorama data connectors.",
+        tr: "Java Spring Boot ve PostgreSQL ile rota optimizasyon servislerini geliştirdim; Angular ile harita tabanlı interaktif yönetim panosunu kurguladım ve çift yönlü SAP/Panorama entegrasyonlarını kurdum.",
+        en: "I built route calculation backend services with Java Spring Boot and PostgreSQL, an Angular map-based management dashboard, and bidirectional SAP/Panorama data connectors.",
       },
       keyFeatures: {
         tr: [
@@ -183,6 +183,78 @@ export const projectsData: ProjectItem[] = [
         { label: { tr: "Optimizasyon", en: "Route Engine" }, value: { tr: "Dinamik Rota", en: "Dynamic Routing" } },
         { label: { tr: "Entegrasyon", en: "ERP Connect" }, value: "SAP & Panorama" },
         { label: { tr: "Veritabanı", en: "Database" }, value: "PostgreSQL" },
+      ],
+    },
+  },
+  // Own products render in this order (cards, filters, case-study paging): SquadVoice stays ahead of Rota.
+  {
+    id: "squadvoice",
+    title: "SquadVoice: P2P Voice & Game Streaming Hub",
+    year: "2026",
+    category: {
+      tr: "Gerçek Zamanlı İletişim / Çoklu Platform",
+      en: "Real-Time Communication / Cross-Platform",
+    },
+    role: {
+      tr: "Kişisel proje",
+      en: "Personal project",
+    },
+    tagline: {
+      tr: "Arkadaş grupları için sunucusuz, P2P WebRTC tabanlı sesli sohbet, 1080p60 oyun yayını ve yazılı sohbet",
+      en: "Serverless P2P WebRTC voice chat, 1080p60 game streaming and text chat for friend groups",
+    },
+    description: {
+      tr: "Discord benzeri ama tamamen kendine ait, oda başına 10 kişilik bir iletişim uygulaması geliştirdim. Ses ve görüntü bir sunucudan geçmeden P2P WebRTC ile akıyor; yapay zekâ destekli gürültü engelleme, 1080p60 ekran yayını, soundboard ve DM'ler tek bir React kod tabanıyla Web, Windows, macOS, Android ve iOS'ta çalışıyor.",
+      en: "I built a self-owned, Discord-style communication app for squads of up to 10. Audio and video flow peer-to-peer over WebRTC with no media server; AI noise suppression, 1080p60 screen sharing, a soundboard and DMs ship from a single React codebase to Web, Windows, macOS, Android and iOS.",
+    },
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "WebRTC (P2P Mesh)",
+      "Firebase Auth & RTDB",
+      "Tauri 2",
+      "Capacitor 8",
+      "Rust (Axum + SQLite)",
+      "AudioWorklet (WASM)",
+      "Cloudflare TURN",
+      "Playwright",
+    ],
+    liveUrl: "https://squadvoice-kaandnz.web.app/",
+    githubUrl: "https://github.com/Kaandnz/SquadVoice",
+    accentColor: "#6366f1",
+    image: "/images/projects/squadvoice.webp",
+    caseStudy: {
+      overview: {
+        tr: "Küçük arkadaş gruplarının oyun oynarken veya takılırken kullanacağı; davetle girilen, sıfır maliyetli ve tamamen kendi kontrolündeki sesli/görüntülü iletişim platformu. Firebase'i yalnızca oturum açma, sohbet ve WebRTC sinyalleşmesi için kullanıyorum; medya hiçbir sunucuya uğramıyor.",
+        en: "A zero-cost, invite-only voice and video platform for small friend groups to use while gaming or hanging out. Firebase only handles auth, chat and WebRTC signaling, so media never touches a server.",
+      },
+      challenge: {
+        tr: "Mobil veri ve CGNAT altında bile kopmayan, düşük gecikmeli ve yüksek kaliteli bir P2P ses ağı kurmak; oyun penceresi öndeyken çalışan global Bas-Konuş, Android'de arka planda kesintisiz ses ve WebView'in desteklemediği ekran paylaşımını tek bir kod tabanından çözmek.",
+        en: "Building a low-latency, high-fidelity P2P audio mesh that survives mobile data and CGNAT, while delivering in-game global push-to-talk, uninterrupted background audio on Android, and screen sharing where the WebView has no getDisplayMedia, all from one codebase.",
+      },
+      solution: {
+        tr: "Perfect negotiation, otomatik ICE restart ve geri çekilmeli yeniden teklifle kendini onaran bir WebRTC mesh kurdum; SDP'yi Opus için (FEC, DTX, stereo) ayarladım. RNNoise, GTCRN ve DeepFilterNet 3 gürültü engellemeyi WASM olarak AudioWorklet içinde çalıştırıyorum. Masaüstünde Tauri global kısayollarını, Android'de yerel Java Foreground ve MediaProjection servislerini, mobil veride Cloudflare TURN yedeğini devreye aldım.",
+        en: "I built a self-healing WebRTC mesh with perfect negotiation, automatic ICE restarts and back-off re-offers, and tuned the SDP for Opus (FEC, DTX, stereo). RNNoise, GTCRN and DeepFilterNet 3 noise suppression run as WASM inside AudioWorklets. On desktop I wired up Tauri global shortcuts; on Android, native Java Foreground and MediaProjection services; and for mobile data, a Cloudflare TURN fallback.",
+      },
+      keyFeatures: {
+        tr: [
+          "P2P WebRTC mesh: oda başına 10 kişi, kişi başı ping / paket kaybı / jitter grafiği ve P2P–TURN bağlantı göstergesi",
+          "5 modlu gürültü azaltma (RNNoise, GTCRN, DeepFilterNet 3), otomatik gürültü kapısı ve %0–%200 kişisel ses seviyesi",
+          "720p30 – 1080p60 ekran ve oyun yayını, sistem sesi paylaşımı, 1×–4× yakınlaştırma ve soundboard",
+          "Markdown sohbet, DM, tepkiler ve okundu bilgisi; Web, Windows, macOS, Android ve iOS (PWA) desteği",
+        ],
+        en: [
+          "P2P WebRTC mesh for 10 per room, with per-peer ping / loss / jitter graphs and a P2P vs. TURN indicator",
+          "5-mode noise suppression (RNNoise, GTCRN, DeepFilterNet 3), adaptive noise gate and 0–200% per-user volume",
+          "720p30 – 1080p60 screen and game streaming with system audio, 1×–4× zoom and a shared soundboard",
+          "Markdown chat, DMs, reactions and read receipts across Web, Windows, macOS, Android and iOS (PWA)",
+        ],
+      },
+      metrics: [
+        { label: { tr: "Medya Mimarisi", en: "Media Topology" }, value: "P2P WebRTC" },
+        { label: { tr: "Yayın Kalitesi", en: "Stream Quality" }, value: "1080p60" },
+        { label: { tr: "Platform", en: "Platforms" }, value: { tr: "5 Platform", en: "5 Platforms" } },
+        { label: { tr: "Altyapı Maliyeti", en: "Infra Cost" }, value: { tr: "0 ₺", en: "$0" } },
       ],
     },
   },
@@ -206,8 +278,8 @@ export const projectsData: ProjectItem[] = [
       en: "Voice & NLP-Powered Mobile-First Personal Life Hub with Multi-Model AI Fallback & Cloud Secret Vault",
     },
     description: {
-      tr: "Finans, bütçe, günlük görevler, alışveriş, ev stokları, hedefler ve araç bakımını tek ekranda toplayan; Türkçe sesli ve yazılı serbest komutları işlem önizlemesi ve atomik onay ile hayata geçiren hibrit yapay zeka (Gemini, Groq, Ollama) destekli kişisel yönetim merkezi.",
-      en: "An all-in-one personal hub for finance, tasks, groceries, pantry inventory, habits, and vehicle maintenance, driven by conversational Turkish voice/text commands, transactional action previews, offline rules, and resilient multi-model AI fallback.",
+      tr: "Finans, bütçe, günlük görevler, alışveriş, ev stokları, hedefler ve araç bakımını tek ekranda toplayan, hibrit yapay zekâ (Gemini, Groq, Ollama) destekli bir kişisel yönetim merkezi geliştirdim. Türkçe sesli ve yazılı serbest komutları işlem önizlemesi ve atomik onayla hayata geçiriyor.",
+      en: "An all-in-one personal hub I built for finance, tasks, groceries, pantry inventory, habits, and vehicle maintenance, driven by conversational Turkish voice/text commands, transactional action previews, offline rules, and resilient multi-model AI fallback.",
     },
     technologies: [
       "React 19",
@@ -234,8 +306,8 @@ export const projectsData: ProjectItem[] = [
         en: "Resolving free-form Turkish intents with zero-cost local rules, without tying the user to a single AI provider or a constant connection; for complex queries, falling back between Gemini 3.5 Flash, Groq and local Ollama/Whisper models when a 429 quota error hits, and keeping API keys off the client with Google Cloud Secret Manager.",
       },
       solution: {
-        tr: "İstemci tarafında Rota Komut Motoru (çevrimdışı NLP) geliştirildi; bulutta Firebase Secret Manager ve Cloud Functions destekli çoklu model fallback zinciri (Gemini 3.5 Flash, Groq, OpenRouter) kuruldu. İşlemler için önizleme/atomik onay mekanizması, 100 adımlık anında geri alma (undo) altyapısı ve Firebase App Check güvenliği entegre edildi.",
-        en: "Built the client-side Rota Command Engine (offline NLP) plus a cloud multi-model fallback chain (Gemini 3.5 Flash, Groq, OpenRouter) on Firebase Secret Manager and Cloud Functions. Added action previews with atomic confirmation, 100-step undo and Firebase App Check, covered by 114 automated tests.",
+        tr: "İstemci tarafında Rota Komut Motoru'nu (çevrimdışı NLP) geliştirdim; bulutta Firebase Secret Manager ve Cloud Functions destekli çoklu model fallback zincirini (Gemini 3.5 Flash, Groq, OpenRouter) kurdum. İşlemler için önizleme/atomik onay mekanizmasını, 100 adımlık anında geri alma (undo) altyapısını ve Firebase App Check güvenliğini ekledim; hepsini 114 otomatik test kapsıyor.",
+        en: "I built the client-side Rota Command Engine (offline NLP) plus a cloud multi-model fallback chain (Gemini 3.5 Flash, Groq, OpenRouter) on Firebase Secret Manager and Cloud Functions, then added action previews with atomic confirmation, 100-step undo and Firebase App Check, all covered by 114 automated tests.",
       },
       keyFeatures: {
         tr: [
@@ -259,77 +331,6 @@ export const projectsData: ProjectItem[] = [
     },
   },
   {
-    id: "squadvoice",
-    title: "SquadVoice: P2P Voice & Game Streaming Hub",
-    year: "2026",
-    category: {
-      tr: "Gerçek Zamanlı İletişim / Çoklu Platform",
-      en: "Real-Time Communication / Cross-Platform",
-    },
-    role: {
-      tr: "Kişisel proje",
-      en: "Personal project",
-    },
-    tagline: {
-      tr: "Arkadaş grupları için sunucusuz, P2P WebRTC tabanlı sesli sohbet, 1080p60 oyun yayını ve yazılı sohbet",
-      en: "Serverless P2P WebRTC voice chat, 1080p60 game streaming and text chat for friend groups",
-    },
-    description: {
-      tr: "Oda başına 10 kişilik, Discord benzeri ama tamamen kendine ait iletişim uygulaması. Ses ve görüntü bir sunucudan geçmeden P2P WebRTC ile akar; yapay zekâ destekli gürültü engelleme, 1080p60 ekran yayını, soundboard ve DM'ler tek bir React kod tabanıyla Web, Windows, macOS, Android ve iOS'ta çalışır.",
-      en: "A self-owned, Discord-style communication app for squads of up to 10. Audio and video flow peer-to-peer over WebRTC with no media server; AI noise suppression, 1080p60 screen sharing, a soundboard and DMs ship from a single React codebase to Web, Windows, macOS, Android and iOS.",
-    },
-    technologies: [
-      "React 19",
-      "TypeScript",
-      "WebRTC (P2P Mesh)",
-      "Firebase Auth & RTDB",
-      "Tauri 2",
-      "Capacitor 8",
-      "Rust (Axum + SQLite)",
-      "AudioWorklet (WASM)",
-      "Cloudflare TURN",
-      "Playwright",
-    ],
-    liveUrl: "https://squadvoice-kaandnz.web.app/",
-    githubUrl: "https://github.com/Kaandnz/SquadVoice",
-    accentColor: "#6366f1",
-    image: "/images/projects/squadvoice.webp",
-    caseStudy: {
-      overview: {
-        tr: "Küçük arkadaş gruplarının oyun oynarken veya takılırken kullanacağı; davetle girilen, sıfır maliyetli ve tamamen kendi kontrolündeki sesli/görüntülü iletişim platformu. Firebase yalnızca oturum açma, sohbet ve WebRTC sinyalleşmesi için kullanılır; medya hiçbir sunucuya uğramaz.",
-        en: "A zero-cost, invite-only voice and video platform for small friend groups to use while gaming or hanging out. Firebase only handles auth, chat and WebRTC signaling, so media never touches a server.",
-      },
-      challenge: {
-        tr: "Mobil veri ve CGNAT altında bile kopmayan, düşük gecikmeli ve yüksek kaliteli bir P2P ses ağı kurmak; oyun penceresi öndeyken çalışan global Bas-Konuş, Android'de arka planda kesintisiz ses ve WebView'in desteklemediği ekran paylaşımını tek bir kod tabanından çözmek.",
-        en: "Building a low-latency, high-fidelity P2P audio mesh that survives mobile data and CGNAT, while delivering in-game global push-to-talk, uninterrupted background audio on Android, and screen sharing where the WebView has no getDisplayMedia, all from one codebase.",
-      },
-      solution: {
-        tr: "Perfect negotiation, otomatik ICE restart ve geri çekilmeli yeniden teklif ile kendini onaran bir WebRTC mesh kuruldu; SDP Opus için (FEC, DTX, stereo) ayarlandı. RNNoise, GTCRN ve DeepFilterNet 3 gürültü engelleme WASM olarak AudioWorklet içinde çalışıyor. Masaüstünde Tauri global kısayolları, Android'de yerel Java Foreground ve MediaProjection servisleri, mobil veride Cloudflare TURN yedeği devrede.",
-        en: "A self-healing WebRTC mesh with perfect negotiation, automatic ICE restarts and back-off re-offers, plus Opus-tuned SDP (FEC, DTX, stereo). RNNoise, GTCRN and DeepFilterNet 3 noise suppression run as WASM inside AudioWorklets. Tauri global shortcuts on desktop, native Java Foreground and MediaProjection services on Android, and a Cloudflare TURN fallback for mobile data.",
-      },
-      keyFeatures: {
-        tr: [
-          "P2P WebRTC mesh: oda başına 10 kişi, kişi başı ping / paket kaybı / jitter grafiği ve P2P–TURN bağlantı göstergesi",
-          "5 modlu gürültü azaltma (RNNoise, GTCRN, DeepFilterNet 3), otomatik gürültü kapısı ve %0–%200 kişisel ses seviyesi",
-          "720p30 – 1080p60 ekran ve oyun yayını, sistem sesi paylaşımı, 1×–4× yakınlaştırma ve soundboard",
-          "Markdown sohbet, DM, tepkiler ve okundu bilgisi; Web, Windows, macOS, Android ve iOS (PWA) desteği",
-        ],
-        en: [
-          "P2P WebRTC mesh for 10 per room, with per-peer ping / loss / jitter graphs and a P2P vs. TURN indicator",
-          "5-mode noise suppression (RNNoise, GTCRN, DeepFilterNet 3), adaptive noise gate and 0–200% per-user volume",
-          "720p30 – 1080p60 screen and game streaming with system audio, 1×–4× zoom and a shared soundboard",
-          "Markdown chat, DMs, reactions and read receipts across Web, Windows, macOS, Android and iOS (PWA)",
-        ],
-      },
-      metrics: [
-        { label: { tr: "Medya Mimarisi", en: "Media Topology" }, value: "P2P WebRTC" },
-        { label: { tr: "Yayın Kalitesi", en: "Stream Quality" }, value: "1080p60" },
-        { label: { tr: "Platform", en: "Platforms" }, value: { tr: "5 Platform", en: "5 Platforms" } },
-        { label: { tr: "Altyapı Maliyeti", en: "Infra Cost" }, value: { tr: "0 ₺", en: "$0" } },
-      ],
-    },
-  },
-  {
     id: "sql-game",
     title: "SQL Quest: Data Detective",
     year: "2025",
@@ -346,8 +347,8 @@ export const projectsData: ProjectItem[] = [
       en: "Interactive Gamified SQL & Forensic Database Learning Platform",
     },
     description: {
-      tr: "Tarayıcı üzerinde WebAssembly (WASM) ile çalışan, gerçekçi kurumsal vaka dosyaları ve adli soruşturmalar üzerinde SELECT'ten Window Functions ve Recursive CTE'lere kadar sorgular yazarak uzmanlaşmayı sağlayan interaktif oyun.",
-      en: "A browser-based investigative forensics game powered by WebAssembly (WASM). Players solve corporate forensic dossiers by executing queries ranging from foundational SELECT to advanced Window Functions and Recursive CTEs.",
+      tr: "SQL'i gerçekçi kurumsal vaka dosyaları ve adli soruşturmalar üzerinden öğreten, tarayıcıda WebAssembly (WASM) ile çalışan interaktif bir oyun geliştirdim: oyuncu SELECT'ten Window Functions ve Recursive CTE'lere kadar sorgular yazarak ilerliyor.",
+      en: "A browser-based investigative forensics game I built on WebAssembly (WASM). Players solve corporate forensic dossiers by executing queries ranging from foundational SELECT to advanced Window Functions and Recursive CTEs.",
     },
     technologies: ["React", "TypeScript", "SQL (WASM)", "Tailwind CSS", "Firebase", "Web Audio API"],
     liveUrl: "https://learn-sql-game.web.app/",
@@ -364,8 +365,8 @@ export const projectsData: ProjectItem[] = [
         en: "Running the whole SQL query engine safely inside the browser (WASM), with no backend server, while keeping the interface smooth.",
       },
       solution: {
-        tr: "WebAssembly tabanlı SQLite motoru entegre edildi. Web Worker ile sorgu çalıştırma ana iş parçacığından ayrıldı; böylece UI kilitlenmeden anlık doğrulama sağlandı.",
-        en: "Integrated a WebAssembly SQLite engine and moved query execution off the main thread into a Web Worker, so answers are checked instantly without freezing the UI.",
+        tr: "WebAssembly tabanlı bir SQLite motoru entegre ettim ve sorgu çalıştırmayı Web Worker ile ana iş parçacığından ayırdım; böylece cevaplar arayüz kilitlenmeden anında doğrulanıyor.",
+        en: "I integrated a WebAssembly SQLite engine and moved query execution off the main thread into a Web Worker, so answers are checked instantly without freezing the UI.",
       },
       keyFeatures: {
         tr: [
@@ -405,8 +406,8 @@ export const projectsData: ProjectItem[] = [
       en: "Quantum Orbitals, Thermodynamic Phase Simulation & Heatmaps for All 118 Elements",
     },
     description: {
-      tr: "118 IUPAC kimyasal elementinin tamamını kuantum elektron dizilimleri, 0 K – 6000 K termodinamik faz simülasyonları, periyodik eğilim ısı haritaları ve çoklu element karşılaştırma matrisi ile sunan etkileşimli periyodik tablo.",
-      en: "An interactive periodic table presenting all 118 IUPAC chemical elements with quantum electron configurations, 0 K – 6000 K thermodynamic phase simulations, periodic trend heatmaps, and side-by-side element comparison matrices.",
+      tr: "118 IUPAC kimyasal elementinin tamamını kuantum elektron dizilimleri, 0 K – 6000 K termodinamik faz simülasyonları, periyodik eğilim ısı haritaları ve çoklu element karşılaştırma matrisiyle sunan etkileşimli bir periyodik tablo geliştirdim.",
+      en: "An interactive periodic table I built that presents all 118 IUPAC chemical elements with quantum electron configurations, 0 K – 6000 K thermodynamic phase simulations, periodic trend heatmaps, and side-by-side element comparison matrices.",
     },
     technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Firebase", "Web Audio API"],
     liveUrl: "https://periodictableviewer.web.app",
@@ -415,16 +416,16 @@ export const projectsData: ProjectItem[] = [
     image: "/images/projects/elementa.webp",
     caseStudy: {
       overview: {
-        tr: "Geleneksel statik periyodik tabloları modern reaktif web mimarisiyle yeniden tanımlayarak; araştırmacılar, kimyagerler ve öğrenciler için 118 elementin mikroskobik kuantum özelliklerinden makroskopik termodinamik faz dönüşümlerine kadar tüm bilimsel verileri anlık simülasyonlarla sunan etkileşimli bir dijital laboratuvar inşa etmek.",
-        en: "Turns a static periodic table into an interactive digital lab where students and researchers can explore every element's data, from quantum electron shells to thermodynamic phase changes, through live simulations.",
+        tr: "Statik periyodik tabloyu modern reaktif web mimarisiyle etkileşimli bir dijital laboratuvara çevirdim: araştırmacılar, kimyagerler ve öğrenciler 118 elementin mikroskobik kuantum özelliklerinden makroskopik termodinamik faz dönüşümlerine kadar tüm verilerini anlık simülasyonlarla inceleyebiliyor.",
+        en: "I turned a static periodic table into an interactive digital lab where students and researchers can explore every element's data, from quantum electron shells to thermodynamic phase changes, through live simulations.",
       },
       challenge: {
         tr: "118 elemente ait 18+ fiziksel/kimyasal parametreyi, 0 K'den 6000 K'ye kadar sürekli sıcaklık değişiminde katı/sıvı/gaz faz dönüşümlerini ve Hund kuralına uygun kuantum orbital spin dağılımlarını istemci tarafında akıcı biçimde hesaplayıp görselleştirmek.",
         en: "Calculating and visualizing 18+ physical and chemical parameters for 118 elements, solid/liquid/gas phase changes across a continuous 0 K – 6000 K range, and Hund's-rule orbital spin distributions smoothly on the client side.",
       },
       solution: {
-        tr: "Next.js 15 ve React 19 ile reaktif durum mimarisi kurgulandı. Kuantum elektron dizilimi ve termodinamik faz motoru saf TypeScript algoritmalarıyla yazıldı; ısı haritası filtreleri ve karşılaştırma matrisleri ile birlikte statik site olarak Firebase Hosting üzerinden sunuldu.",
-        en: "Built a reactive state architecture with Next.js 15 and React 19. The electron configuration and thermodynamic phase engines are plain TypeScript, and the app, with its heatmap filters and comparison matrices, is served as a static site from Firebase Hosting.",
+        tr: "Next.js 15 ve React 19 ile reaktif bir durum mimarisi kurguladım. Kuantum elektron dizilimi ve termodinamik faz motorunu saf TypeScript algoritmalarıyla yazdım; uygulamayı ısı haritası filtreleri ve karşılaştırma matrisleriyle birlikte statik site olarak Firebase Hosting'de yayınladım.",
+        en: "I built a reactive state architecture with Next.js 15 and React 19 and wrote the electron configuration and thermodynamic phase engines in plain TypeScript. The app, with its heatmap filters and comparison matrices, ships as a static site on Firebase Hosting.",
       },
       keyFeatures: {
         tr: [
@@ -465,8 +466,8 @@ export const projectsData: ProjectItem[] = [
       en: "An offline-first grocery PWA that scans barcodes with the phone camera to check, change and sell at the right price",
     },
     description: {
-      tr: "Mahalle bakkalı için geliştirilen barkodlu fiyat takip uygulaması (PWA). Telefonla barkod okutulur, fiyat anında görünür; aynı ekrandan fiyat değiştirme, mal kabul, satış sepeti, stok sayımı, toplu zam ve raf etiketi basımı yapılır. Kayıtlı olmayan ürünlerin adı otomatik bulunur, internet kesildiğinde de çalışır.",
-      en: "A barcode-driven pricing PWA built for a neighbourhood grocery. Scan with the phone camera and the price appears instantly; the same screen handles price changes, goods receiving, a sale cart, stock counts, bulk price increases and printable shelf labels. Unknown products are named automatically, and everything keeps working offline.",
+      tr: "Mahalle bakkalı için geliştirdiğim barkodlu fiyat takip uygulaması (PWA). Telefonla barkod okutulunca fiyat anında görünüyor; aynı ekrandan fiyat değiştirme, mal kabul, satış sepeti, stok sayımı, toplu zam ve raf etiketi basımı yapılıyor. Kayıtlı olmayan ürünlerin adı otomatik bulunuyor ve uygulama internet kesildiğinde de çalışıyor.",
+      en: "A barcode-driven pricing PWA I built for a neighbourhood grocery. Scan with the phone camera and the price appears instantly; the same screen handles price changes, goods receiving, a sale cart, stock counts, bulk price increases and printable shelf labels. Unknown products are named automatically, and everything keeps working offline.",
     },
     technologies: [
       "React 19",
@@ -494,8 +495,8 @@ export const projectsData: ProjectItem[] = [
         en: "Delivering fast, consistent scanning across Android's native detector and iPhone's lack of one, keeping price checks and sales working when the shop's internet drops, limiting price edits by role, and handling money to the kuruş without rounding errors.",
       },
       solution: {
-        tr: "Android'de tarayıcının yerel BarcodeDetector'ını, iPhone'da ZXing WebAssembly'yi kullanan hibrit bir tarayıcı yazıldı (USB/Bluetooth barkod tabancası da çalışır). Firestore çevrimdışı önbelleği internet gelince eşitleniyor, yetkiler Firestore güvenlik kurallarıyla sunucu tarafında zorlanıyor ve tüm fiyatlar kuruş cinsinden tam sayı tutuluyor. Her push'ta tip kontrolü, birim testleri ve güvenlik kuralı testleri geçmeden yayın yapılmıyor.",
-        en: "A hybrid scanner uses the browser's native BarcodeDetector on Android and ZXing WebAssembly on iPhone (USB/Bluetooth scanner guns work too). Firestore offline persistence syncs when the connection returns, permissions are enforced server-side by Firestore security rules, and every price is stored as integer kuruş. Each push must pass type checks, unit tests and security-rule tests before it deploys.",
+        tr: "Android'de tarayıcının yerel BarcodeDetector'ını, iPhone'da ZXing WebAssembly'yi kullanan hibrit bir tarayıcı yazdım (USB/Bluetooth barkod tabancası da çalışıyor). Firestore'un çevrimdışı önbelleği internet gelince eşitleniyor; yetkileri Firestore güvenlik kurallarıyla sunucu tarafında zorluyorum ve tüm fiyatları kuruş cinsinden tam sayı olarak tutuyorum. Her push'ta tip kontrolü, birim testleri ve güvenlik kuralı testleri geçmeden yayına çıkmıyor.",
+        en: "I wrote a hybrid scanner that uses the browser's native BarcodeDetector on Android and ZXing WebAssembly on iPhone (USB/Bluetooth scanner guns work too). Firestore offline persistence syncs when the connection returns, I enforce permissions server-side with Firestore security rules, and every price is stored as integer kuruş. Each push must pass type checks, unit tests and security-rule tests before it deploys.",
       },
       keyFeatures: {
         tr: [
@@ -520,7 +521,7 @@ export const projectsData: ProjectItem[] = [
   },
   {
     id: "koi-theme",
-    title: "Koi Theme: Live Pond Wallpaper for macOS",
+    title: "WP Hub: Live Wallpaper Worlds for macOS",
     year: "2026",
     category: {
       tr: "macOS Uygulaması / WebGL",
@@ -531,12 +532,12 @@ export const projectsData: ProjectItem[] = [
       en: "Personal project",
     },
     tagline: {
-      tr: "Mac masaüstünü süzülen koi balıkları, ışık huzmeleri, yağmur ve mevsimlerle yaşayan bir gölete çeviren canlı duvar kâğıdı",
-      en: "A live wallpaper that turns your Mac desktop into a living pond of gliding koi, light beams, rain and seasons",
+      tr: "Mac masaüstünü dört ayrı dünyayla canlandıran duvar kâğıdı: koi göleti, ortaçağ kuşatması, balıkçı limanı ve minyatür demiryolu",
+      en: "A live wallpaper that brings your Mac desktop to life with four worlds: a koi pond, a medieval siege, a fishing harbor and a model railway",
     },
     description: {
-      tr: "Swift ve WKWebView üzerinde tek geçişli WebGL ile çizilen, tamamen çevrimdışı çalışan canlı koi göleti. 10 tema, 8 hazır görünüm, 5 performans modu, çoklu ekran desteği, beslendikleri yeri ve saati hatırlayan balıklar ve 12 dil; hesap, reklam, ağ isteği veya telemetri yok.",
-      en: "A fully offline live koi pond rendered in a single WebGL pass on top of Swift and WKWebView. 10 themes, 8 ready-made looks, 5 performance modes, multi-display support, fish that remember where and when you feed them, and 12 languages, with no accounts, ads, network requests or telemetry.",
+      tr: "Swift ve WKWebView üzerinde, her biri tek geçişli WebGL ile çizilen dört canlı dünya yazdım. Açılıştaki Hub'dan seçilen dünya masaüstünde çalışıyor, diğerleri hiç yüklenmiyor. Tamamen çevrimdışı: hesap, reklam, ağ isteği veya telemetri yok.",
+      en: "I built four live worlds on Swift and WKWebView, each drawn in a single WebGL pass. The world you pick in the launch Hub runs on the desktop and the others never load. Fully offline, with no accounts, ads, network requests or telemetry.",
     },
     technologies: ["Swift", "AppKit", "SwiftUI", "WKWebView", "WebGL", "JavaScript", "Node.js Tests"],
     githubUrl: "https://github.com/Kaandnz/Koi-Theme-Mac",
@@ -544,35 +545,39 @@ export const projectsData: ProjectItem[] = [
     image: "/images/projects/koi-theme.webp",
     caseStudy: {
       overview: {
-        tr: "Masaüstü duvar kâğıdını süzülen koi balıkları, nilüferler, yusufçuklar, bir kurbağa, yağmur ve gün boyu değişen ışıkla yaşayan bir gölete çeviren; kodu, çizimleri ve ikonu sıfırdan yazılmış bir macOS uygulaması.",
-        en: "A macOS app that turns the desktop wallpaper into a calm, living pond (gliding koi, lily pads, dragonflies, a frog, rain and light that shifts through the day) with all code, artwork and icon written from scratch.",
+        tr: "Masaüstü duvar kâğıdını yaşayan bir sahneye çeviren macOS uygulaması. İlk sürümü tek bir koi göleti olan Koi Theme'di; aynı altyapının üzerine bir ortaçağ kuşatması, bir balıkçı limanı ve bir minyatür demiryolu ekleyerek onu WP Hub'a dönüştürdüm. Her dünya tıklamalara tepki veriyor, ışığı gün saatine ya da macOS görünümüne göre değişebiliyor.",
+        en: "A macOS app that turns the desktop wallpaper into a living scene. It started as Koi Theme, a single koi pond; I turned it into WP Hub by adding a medieval siege, a fishing harbor and a model railway on the same foundation. Every world reacts to clicks, and its light can follow the time of day or the macOS appearance.",
       },
       challenge: {
-        tr: "Masaüstünde sürekli çalışan bir animasyonu pili ve GPU'yu yormadan sürdürmek; her balığı doğal hareket ettirmek; çoklu ekran, Spaces ve kapanan pencerelerde doğru davranmak ve tıklamaları masaüstü dosyalarından çalmamak.",
-        en: "Running an always-on desktop animation without draining battery or GPU, giving every fish natural motion, behaving correctly across multiple displays, Spaces and covered screens, and never stealing clicks from desktop files.",
+        tr: "Birbirinden çok farklı dört sahneyi masaüstünde pili ve GPU'yu yormadan gün boyu çalıştırmak; bir dünyanın kodunun ya da çizim döngüsünün diğerine sızmasını önlemek; yüzlerce kişilik bir orduyu, limandaki tekneleri ve vadideki trenleri inandırıcı biçimde hareket ettirmek (askerler çitlerin içinden geçmesin, tekne gövdeleri üst üste binmesin, tren gelirken geçitte araba kalmasın) ve bunu yaparken masaüstü dosyalarına giden tıklamaları çalmamak.",
+        en: "Running four very different scenes on the desktop all day without draining the battery or GPU, keeping each world's code and render loop from leaking into another, and making an army of hundreds, a harbor's boats and a valley's trains move believably (no marching through palisades, no overlapping hulls, no car on the crossing when a train comes) without stealing clicks from desktop files.",
       },
       solution: {
-        tr: "Davranış, durumu birebir dışa/içe aktarılabilen deterministik bir simülasyon çekirdeğine (pond-core.js) ayrıldı. Çizim tek geçişli WebGL'e taşındı: koi'ler omurga boyunca CPU'da piksel piksel tek bir atlasa rasterize ediliyor, geri kalan her şey ortak sprite atlasından toplu çiziliyor. Swift tarafındaki görünürlük kapısı kapalı ekranları duraklatıp boştakileri yavaşlatarak tek ekranda GPU payını ≈%6'ya indiriyor.",
-        en: "Behaviour lives in a deterministic simulation core (pond-core.js) whose state can be exported and restored exactly. Drawing is a single WebGL pass: koi are rasterised pixel by pixel along their spines into one atlas, and everything else is batched from a shared sprite atlas. A Swift visibility gate pauses covered displays and slows idle ones, keeping GPU share around 6% on a single display.",
+        tr: "Her dünyanın davranışını DOM'a ve duvar saatine dokunmayan, seed'li ve sabit adımlı deterministik bir simülasyon çekirdeğine ayırdım; durum birebir dışa/içe aktarılabildiği için başka dünyaya geçip dönünce sahne kaldığı yerden sürüyor. Kuşatma, liman ve demiryolunda arka plan yerel bir PNG; asker, kule, tekne ve trenleri koddan piksel sanatı olarak üretip kurulumda tek bir atlasa basıyorum, böylece her kare tek bir WebGL çizim çağrısıyla çiziliyor. Swift tarafındaki görünürlük kapısı örtülü ekranları duraklatıp boştakileri yavaşlatıyor; koi göleti tek ekranda GPU'nun ≈%6'sını kullanıyor. Yedi Node test paketi determinizmi, checkpoint devamını, sınırları ve tıklama etkileşimlerini sınıyor.",
+        en: "I split each world's behaviour into a seeded, fixed-step deterministic simulation core that never touches the DOM or the wall clock; its state exports and restores exactly, so switching worlds and coming back resumes the scene where it left off. In the siege, harbor and railway the backdrop is a local PNG, while soldiers, towers, boats and trains are pixel art I generate in code and pack into one atlas at setup, so each frame is a single WebGL draw call. A Swift visibility gate pauses covered displays and slows idle ones, keeping the koi pond around 6% GPU on one display. Seven Node test suites cover determinism, checkpoint continuity, bounds and click interactions.",
       },
       keyFeatures: {
         tr: [
-          "12 eklemli omurgayla süzülme–atılma ritminde yüzen koi'ler, büyük balıklardan kaçan küçük balık sürüsü ve günler içinde büyüyen yavrular",
-          "10 tema (gün saatine göre değişen ve parlayan temalar), 8 hazır görünüm, yağmur, sakura, sonbahar yaprakları ve kar",
-          "Tıklayınca balık çağırma, ⌥ + tık ile yem atma ve ekran başına yer/saat bazlı beslenme hafızası",
-          "Ekran başına ayrı gölet, ekran koruyucu, foto/GIF yakalama, menü çubuğu kontrolleri ve 12 dil (sağdan sola dahil)",
+          "Açılış Hub'ı: dört dünyadan biri seçiliyor ve yalnızca o çalışıyor; her dünyanın ışık, hava ve tempo ayarları ayrı saklanıyor",
+          "Koi Göleti: 12 eklemli omurgayla süzülen koi'ler, günler içinde büyüyen yavrular, ⌥ + tık ile yem ve yeri/saati hatırlayan balıklar; 10 tema, yağmur, sakura, sonbahar ve kar",
+          "Ortaçağ Kuşatması: üç koldan ilerleyen ordu, kuşatma kuleleri ve mancınık salvoları; kampa, mancınığa, kuleye ve surlara tıklayınca takviye, salvo, hücum ve ok yağmuru, çift tıkla süvari hücumu",
+          "Balıkçı Limanı: gerçek saate göre yükselip çekilen gelgit, akşam yanan fener, martılar ve kasabalılar; suya tıklayınca tekne limana giriyor, gökyüzüne tıklayınca havai fişek atılıyor, fenere tıklayınca sis çöküyor",
+          "Minyatür Demiryolu: tünellerden geçen buharlı yolcu ve yük trenleri, bariyerli hemzemin geçit ve dağ hattında bir raybüs; istasyona tıklayınca tren geliyor, çayıra tıklayınca koyunlar oraya yürüyor",
+          "Kuşatma, liman ve demiryolunda 7'şer ışık ve hava görünümü; ekran başına açma/kapama, 5 performans modu, ekran koruyucu, foto/GIF kaydı ve menü çubuğu kontrolleri",
         ],
         en: [
-          "Koi swimming on a 12-joint spine with a glide-and-burst rhythm, a shoal that flees the big fish, and babies that grow up over days",
-          "10 themes (time-of-day and glowing themes), 8 ready-made looks, rain, sakura, autumn leaves and snow",
-          "Click to call the fish, ⌥ + click to feed, and a per-display memory of where and when you feed them",
-          "A separate pond per display, screen saver, photo/GIF capture, menu bar controls and 12 languages (incl. right-to-left)",
+          "Launch Hub: pick one of four worlds and only that world runs; each keeps its own light, weather and pace settings",
+          "Koi Pond: koi gliding on a 12-joint spine, babies that grow up over days, ⌥ + click to feed and fish that remember where and when; 10 themes, rain, sakura, autumn leaves and snow",
+          "Medieval Siege: an army advancing in three columns, siege towers and trebuchet salvos; click the camp, trebuchets, towers or walls for reinforcements, salvos, assaults and arrow volleys, double-click for a cavalry charge",
+          "Fishing Harbor: a tide that rises and falls with the real clock, a lighthouse that lights up at dusk, gulls and townsfolk; click the water to bring a boat in, the sky for fireworks, the lighthouse for fog",
+          "Model Railway: steam passenger and goods trains running through tunnels, a level crossing with barriers and a railbus on the mountain branch; click the station to call a train, the meadow to send the sheep over",
+          "7 light and weather looks each for the siege, harbor and railway; per-display on/off, 5 performance modes, screen saver, photo/GIF capture and menu bar controls",
         ],
       },
       metrics: [
-        { label: { tr: "GPU Payı (1 Ekran)", en: "GPU Share (1 Display)" }, value: { tr: "≈ %6", en: "≈ 6%" } },
+        { label: { tr: "Dünya", en: "Worlds" }, value: "4" },
         { label: { tr: "Render", en: "Rendering" }, value: { tr: "Tek Geçiş WebGL", en: "Single-Pass WebGL" } },
-        { label: { tr: "Tema & Dil", en: "Themes & Languages" }, value: "10 · 12" },
+        { label: { tr: "Koi GPU Payı (1 Ekran)", en: "Koi GPU Share (1 Display)" }, value: { tr: "≈ %6", en: "≈ 6%" } },
         { label: { tr: "Gizlilik", en: "Privacy" }, value: { tr: "%100 Çevrimdışı", en: "100% Offline" } },
       ],
     },
@@ -594,8 +599,8 @@ export const projectsData: ProjectItem[] = [
       en: "A native Android app that detects YouTube Shorts, Instagram Reels, TikTok, Facebook Reels and X Shorts feeds and breaks the infinite-scroll loop",
     },
     description: {
-      tr: "Sosyal medyayı tamamen yasaklamak yerine, yalnızca kısa video akışına girildiği anda geri ya da ana ekrana yönlendirerek sürtünme yaratan, Kotlin ve Jetpack Compose ile yazılmış hafif bir anti-doomscroll uygulaması. Normal videolar, ana akışlar ve DM'ler açık kalır; ağ izni yoktur, veri toplamaz.",
-      en: "A lightweight anti-doomscroll app written in Kotlin and Jetpack Compose. Instead of banning social media outright, it adds friction only when a short-video feed opens, sending you back or home, while regular videos, home feeds and DMs stay untouched. No network permission, no data collection.",
+      tr: "Kotlin ve Jetpack Compose ile yazdığım hafif bir anti-doomscroll uygulaması: sosyal medyayı tamamen yasaklamak yerine yalnızca kısa video akışına girildiği anda geri ya da ana ekrana yönlendirerek sürtünme yaratıyor. Normal videolar, ana akışlar ve DM'ler açık kalıyor; ağ izni yok, veri toplamıyor.",
+      en: "A lightweight anti-doomscroll app I wrote in Kotlin and Jetpack Compose. Instead of banning social media outright, it adds friction only when a short-video feed opens, sending you back or home, while regular videos, home feeds and DMs stay untouched. No network permission, no data collection.",
     },
     technologies: [
       "Kotlin",
@@ -620,8 +625,8 @@ export const projectsData: ProjectItem[] = [
         en: "Reliably telling each platform's Shorts/Reels player apart in an accessibility tree that shifts with every app update (especially on Facebook, without hitting home-feed Reels shelves or normal posts) and preventing repeated back-navigation loops.",
       },
       solution: {
-        tr: "Android'den tamamen bağımsız, saf Kotlin bir kural ve analiz motoru (DoomScrollRuleEngine, FacebookAccessibilityAnalyzer) yazıldı; view ID, Activity sınıfı, seçili sekme, dikey aksiyon çubuğu geometrisi ve tam ekran oynatıcı etiketlerinden gelen sinyaller birleştiriliyor. Platform bazlı 1200 ms'lik CooldownGate döngüleri engelliyor, kaydırma freni ek izin gerektirmeyen bir erişilebilirlik overlay'iyle mola ekranı gösteriyor. Motor JVM birim testleriyle doğrulanıyor.",
-        en: "A pure-Kotlin rule and analysis engine (DoomScrollRuleEngine, FacebookAccessibilityAnalyzer) with no Android dependencies fuses signals from view IDs, Activity classes, selected tabs, vertical action-bar geometry and full-screen player labels. A per-platform 1200 ms CooldownGate stops loops, and the scroll brake shows a break screen through an accessibility overlay that needs no extra permission. The engine is covered by JVM unit tests.",
+        tr: "Android'den tamamen bağımsız, saf Kotlin bir kural ve analiz motoru (DoomScrollRuleEngine, FacebookAccessibilityAnalyzer) yazdım; motor view ID, Activity sınıfı, seçili sekme, dikey aksiyon çubuğu geometrisi ve tam ekran oynatıcı etiketlerinden gelen sinyalleri birleştiriyor. Döngüleri platform bazlı 1200 ms'lik bir CooldownGate ile engelledim; kaydırma freni, ek izin gerektirmeyen bir erişilebilirlik overlay'iyle mola ekranı gösteriyor. Motoru JVM birim testleriyle doğruladım.",
+        en: "I wrote a pure-Kotlin rule and analysis engine (DoomScrollRuleEngine, FacebookAccessibilityAnalyzer) with no Android dependencies that fuses signals from view IDs, Activity classes, selected tabs, vertical action-bar geometry and full-screen player labels. A per-platform 1200 ms CooldownGate stops loops, and the scroll brake shows a break screen through an accessibility overlay that needs no extra permission. I verified the engine with JVM unit tests.",
       },
       keyFeatures: {
         tr: [
@@ -661,8 +666,8 @@ export const projectsData: ProjectItem[] = [
       en: "SQL Batch & IN-Clause Query Transformation Tool",
     },
     description: {
-      tr: "Ham pano verilerini, Excel sütunlarını ve log listelerini anında temiz, tek tırnaklı ve toplu SQL IN (...) bloklarına dönüştüren pratik bir macOS masaüstü aracı.",
-      en: "macOS desktop utility converting raw clipboard data, Excel columns, and unformatted log lines into sanitized, quoted SQL IN (...) query clauses with custom delimiters and batch splitting.",
+      tr: "Ham pano verilerini, Excel sütunlarını ve log listelerini anında temiz, tek tırnaklı ve toplu SQL IN (...) bloklarına dönüştürmek için yazdığım pratik bir macOS masaüstü aracı.",
+      en: "A macOS desktop utility I wrote to convert raw clipboard data, Excel columns, and unformatted log lines into sanitized, quoted SQL IN (...) query clauses with custom delimiters and batch splitting.",
     },
     technologies: ["Python", "CustomTkinter", "Tkinter", "PyInstaller", "macOS (Apple Silicon)", "SQL", "unittest"],
     githubUrl: "https://github.com/Kaandnz/Sql-List-Formatter",
@@ -678,8 +683,8 @@ export const projectsData: ProjectItem[] = [
         en: "Sanitizing, deduping, and splitting large datasets (10,000+ rows) without memory spikes while supporting customizable batching parameters.",
       },
       solution: {
-        tr: "Python ve CustomTkinter ile yazılmış macOS masaüstü aracı; listeyi temizler, tekrarları atar, tırnak içine alır, 1000'lik parçalara böler ve sonucu tek tıkla panoya kopyalar.",
-        en: "A Python and CustomTkinter macOS desktop app that cleans the list, removes duplicates, adds quotes, splits it into 1000-item batches and copies the result to the clipboard in one click.",
+        tr: "Python ve CustomTkinter ile bir macOS masaüstü aracı yazdım; listeyi temizliyor, tekrarları atıyor, tırnak içine alıyor, 1000'lik parçalara bölüyor ve sonucu tek tıkla panoya kopyalıyor.",
+        en: "I wrote a Python and CustomTkinter macOS desktop app that cleans the list, removes duplicates, adds quotes, splits it into 1000-item batches and copies the result to the clipboard in one click.",
       },
       keyFeatures: {
         tr: [
@@ -721,19 +726,19 @@ export const experienceData: ExperienceItem[] = [
       en: "Istanbul, Turkey",
     },
     description: {
-      tr: "Düzey'de rota optimizasyonu web uygulamaları, kurumsal B2B platformları ve e-ticaret sistemleri üzerinde yazılım geliştiriyor; Angular, Java Spring Boot, PostgreSQL, C# ve ASP.NET Core ile SAP ve Panorama entegrasyonları geliştiriyor.",
-      en: "Develops software at Düzey across route optimization web applications, enterprise B2B platforms, and e-commerce systems; builds SAP and Panorama integrations with Angular, Java Spring Boot, PostgreSQL, C#, and ASP.NET Core.",
+      tr: "Düzey'de rota optimizasyonu web uygulamaları, kurumsal B2B platformları ve e-ticaret sistemleri üzerinde yazılım geliştiriyorum; Angular, Java Spring Boot, PostgreSQL, C# ve ASP.NET Core ile SAP ve Panorama entegrasyonları kuruyorum.",
+      en: "I develop software at Düzey across route optimization web applications, enterprise B2B platforms, and e-commerce systems, and build SAP and Panorama integrations with Angular, Java Spring Boot, PostgreSQL, C#, and ASP.NET Core.",
     },
     achievements: {
       tr: [
-        "Angular, Java Spring Boot ve PostgreSQL ile geliştirilen; rota optimizasyonu, harita üzerinden planlama, araç ve sürücü yönetimi sunan web uygulamasının geliştirilmesi; SAP ve Panorama entegrasyonlarıyla dağıtım süreçlerinin yönetimi ve raporlanması.",
-        "C# ve ASP.NET Core kullanılarak nopCommerce altyapısı üzerine geliştirilen; sipariş, müşteri, fiyat ve indirim yönetimi ile SAP ve Panorama entegrasyonlarını kapsayan kurumsal B2B platformunun geliştirilmesinde aktif rol.",
-        "C# ve ASP.NET Core ile nopCommerce altyapısı üzerinde geliştirilen Düzey e-ticaret projesinde yazılım geliştirme süreçlerine katkı; ödeme sistemleri, Panorama entegrasyonu ve iş ihtiyaçlarına özel e-ticaret modüllerinin geliştirilmesi.",
-        "Saha operasyonları için merkezi Onay Yönetim Sistemi RESTful API'lerinin geliştirilmesi; eski iş mantıklarının ve nopCommerce çekirdek modüllerinin refactor edilmesi ve yavaş sorguların optimize edilmesi.",
+        "Angular, Java Spring Boot ve PostgreSQL ile rota optimizasyonu, harita üzerinden planlama, araç ve sürücü yönetimi sunan web uygulamasını geliştirdim; SAP ve Panorama entegrasyonlarıyla dağıtım süreçlerinin yönetimini ve raporlanmasını sağladım.",
+        "C# ve ASP.NET Core ile nopCommerce altyapısı üzerinde; sipariş, müşteri, fiyat ve indirim yönetimiyle SAP ve Panorama entegrasyonlarını kapsayan kurumsal B2B platformunun geliştirilmesinde aktif rol aldım.",
+        "C# ve ASP.NET Core ile nopCommerce altyapısı üzerinde geliştirilen Düzey e-ticaret projesine katkı verdim; ödeme sistemlerini, Panorama entegrasyonunu ve iş ihtiyaçlarına özel e-ticaret modüllerini geliştirdim.",
+        "Saha operasyonları için merkezi Onay Yönetim Sistemi RESTful API'lerini geliştirdim; eski iş mantığını ve nopCommerce çekirdek modüllerini refactor edip yavaş sorguları optimize ettim.",
       ],
       en: [
-        "Developed a route optimization web app with map-based planning and vehicle and driver management using Angular, Java Spring Boot, and PostgreSQL; distribution management and reporting through SAP and Panorama integrations.",
-        "Active role in building an enterprise B2B platform with C# and ASP.NET Core on nopCommerce, covering order, customer, pricing, and discount management with SAP and Panorama integrations.",
+        "Developed a route optimization web app with map-based planning and vehicle and driver management using Angular, Java Spring Boot, and PostgreSQL, handling distribution management and reporting through SAP and Panorama integrations.",
+        "Took an active role in building an enterprise B2B platform with C# and ASP.NET Core on nopCommerce, covering order, customer, pricing, and discount management with SAP and Panorama integrations.",
         "Contributed to Düzey's e-commerce platform built with C# and ASP.NET Core on nopCommerce, developing payment systems, Panorama integration, and custom e-commerce modules.",
         "Developed centralized Approval Management RESTful APIs for field operations; refactored legacy business logic and nopCommerce core modules and optimized slow queries.",
       ],
@@ -768,15 +773,15 @@ export const experienceData: ExperienceItem[] = [
       en: "Istanbul, Turkey",
     },
     description: {
-      tr: "Hangfire ile SQL Server'dan MongoDB'ye zamanlanmış veri senkronizasyonu kurdu, Jenkins ile CI/CD süreçlerini yapılandırdı ve ELK Stack ile log panoları oluşturdu.",
-      en: "Set up scheduled SQL Server to MongoDB data synchronization with Hangfire, configured Jenkins CI/CD to IIS, and built ELK Stack log dashboards.",
+      tr: "Hangfire ile SQL Server'dan MongoDB'ye zamanlanmış veri senkronizasyonu kurdum, Jenkins ile CI/CD süreçlerini yapılandırdım ve ELK Stack ile log panoları oluşturdum.",
+      en: "I set up scheduled SQL Server to MongoDB data synchronization with Hangfire, configured Jenkins CI/CD to IIS, and built ELK Stack log dashboards.",
     },
     achievements: {
       tr: [
-        "Entity Framework Core üzerinden SQL Server'dan MongoDB'ye veri senkronizasyonunu otomatikleştiren zamanlanmış Hangfire job'ları kuruldu.",
-        "GitHub'dan IIS sunucusuna dağıtımı otomatikleştiren Jenkins CI/CD iş akışları oluşturuldu.",
-        "Sistem loglarını indekslemek için ELK Stack (Elasticsearch, Logstash, Kibana) yapılandırıldı ve hata takibi için Kibana panoları oluşturuldu.",
-        "Selenium ile otomatik web test senaryoları ve veri kazıma (web scraping) script'leri yazıldı.",
+        "Entity Framework Core üzerinden SQL Server'dan MongoDB'ye veri senkronizasyonunu otomatikleştiren zamanlanmış Hangfire job'ları kurdum.",
+        "GitHub'dan IIS sunucusuna dağıtımı otomatikleştiren Jenkins CI/CD iş akışları oluşturdum.",
+        "Sistem loglarını indekslemek için ELK Stack'i (Elasticsearch, Logstash, Kibana) yapılandırdım ve hata takibi için Kibana panoları oluşturdum.",
+        "Selenium ile otomatik web test senaryoları ve veri kazıma (web scraping) script'leri yazdım.",
       ],
       en: [
         "Automated SQL Server to MongoDB data synchronization via Entity Framework Core with scheduled Hangfire jobs.",
@@ -806,13 +811,13 @@ export const experienceData: ExperienceItem[] = [
       en: "Muğla, Turkey",
     },
     description: {
-      tr: "Üniversite BT ekibine ağ, sunucu ve laboratuvar bilgisayarlarının bakımında destek oldu; donanım ve yazılım arızalarını giderdi.",
-      en: "Supported the university IT team in maintaining network, server and lab computers; fixed hardware and software issues.",
+      tr: "Üniversite BT ekibine ağ, sunucu ve laboratuvar bilgisayarlarının bakımında destek oldum; donanım ve yazılım arızalarını giderdim.",
+      en: "I supported the university IT team in maintaining network, server and lab computers, and fixed hardware and software issues.",
     },
     achievements: {
       tr: [
-        "Ağ anahtarları, sunucu kabinleri ve kampüs içi veri bağlantılarının bakımına destek verildi.",
-        "Laboratuvar bilgisayarlarında donanım ve yazılım bakımı yapıldı.",
+        "Ağ anahtarları, sunucu kabinleri ve kampüs içi veri bağlantılarının bakımına destek verdim.",
+        "Laboratuvar bilgisayarlarında donanım ve yazılım bakımı yaptım.",
       ],
       en: [
         "Helped maintain network switches, server cabinets and campus data links.",

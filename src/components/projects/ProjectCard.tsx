@@ -33,6 +33,7 @@ export function EnterpriseFeature({
 
   return (
     <article
+      id={project.id}
       aria-labelledby={titleId}
       className="grid items-center gap-8 border-t border-line py-10 lg:grid-cols-12 lg:gap-12 lg:py-14"
     >
@@ -114,6 +115,8 @@ export function ProductCell({
 
   return (
     <article
+      // The id lets a language switch find this card again even when the other page shows a different filter.
+      id={project.id}
       aria-labelledby={titleId}
       className="surface-card surface-card-interactive flex min-w-0 flex-col rounded-[14px] p-4 sm:p-5"
     >
