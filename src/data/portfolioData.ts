@@ -650,6 +650,79 @@ export const projectsData: ProjectItem[] = [
     },
   },
   {
+    id: "gecis-notlari",
+    title: {
+      tr: "Geçiş Notları: Canlı Geçiş Script & Kontrol Listesi Uygulaması",
+      en: "Geçiş Notları: Production Release Scripts & Checklist App",
+    },
+    year: "2026",
+    category: {
+      tr: "Masaüstü Uygulaması / Geliştirici Aracı",
+      en: "Desktop App / Developer Tool",
+    },
+    role: {
+      tr: "Kişisel proje",
+      en: "Personal project",
+    },
+    tagline: {
+      tr: "Birden fazla repoda canlıya çıkacak SQL, Stored Procedure, SQL Job, CLI ve config adımlarını tek yerde toplayıp PRE → DEPLOY → POST sırasıyla kontrol listesine çeviren yerel masaüstü uygulaması",
+      en: "A local desktop app that gathers the SQL, stored procedure, SQL Agent job, CLI and config steps due for production across repos and turns them into a PRE → DEPLOY → POST checklist",
+    },
+    description: {
+      tr: "Birden fazla repoda aynı anda çalışırken canlı geçiş günü elle çalıştırılacak scriptler kaybolmasın diye .NET 10 ve React ile yazdığım masaüstü uygulaması. Notu kod yazarken saniyeler içinde düşüyorum; geçiş günü seçtiğim repoların bütün adımları aşama sırasıyla tek bir kontrol listesinde birleşiyor. Her şey cihazdaki tek bir SQLite dosyasında duruyor; Claude ve Gemini, yazdığım MCP sunucusu üzerinden scriptleri doğrudan uygulamaya kaydedebiliyor.",
+      en: "A desktop app I wrote with .NET 10 and React so the scripts I run by hand on release day don't get lost across several repos. I log a step in seconds while coding; on release day, every step from the repos I pick merges into one checklist in phase order. Everything lives in a single local SQLite file, and Claude or Gemini can save scripts straight into the app through an MCP server I built.",
+    },
+    technologies: [
+      ".NET 10",
+      "C#",
+      "ASP.NET Core Minimal API",
+      "Photino.NET",
+      "SQLite",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Monaco Editor",
+      "MCP (Model Context Protocol)",
+    ],
+    githubUrl: "https://github.com/Kaandnz/DbDeploymentScriptTool",
+    accentColor: "#ea7a2f",
+    image: "/images/projects/gecis-notlari.webp",
+    caseStudy: {
+      overview: {
+        tr: "Canlı geçiş anı için tasarladığım, genel amaçlı not uygulamalarının yerini alan kişisel bir araç: hangi repoda canlıya bekleyen ne var bir bakışta görünüyor, geçiş günü ise sakin, aşama sıralı bir kontrol listesi üzerinden ilerleniyor. Arayüz Türkçe; macOS ve Windows'ta çalışıyor.",
+        en: "A personal tool I designed for the production release moment, replacing general-purpose notes: what's waiting for production in each repo is visible at a glance, and release day runs through a calm, phase-ordered checklist. The UI is in Turkish and it runs on macOS and Windows.",
+      },
+      challenge: {
+        tr: "Canlı geçiş günü elle çalıştırılacak SQL scriptleri, Stored Procedure güncellemeleri, SQL Agent Job kurulumları, appsettings/env değişiklikleri ve cache/kuyruk adımları birden fazla repoya ve not uygulamasına dağılıyor; baskı altında bir adımı atlamak ya da yanlış veritabanında çalıştırmak kolaylaşıyor. Bunu bulut ya da ek servis gerektirmeyen, Electron ağırlığı taşımayan bir masaüstü uygulamasıyla çözmek istedim.",
+        en: "On release day, the SQL scripts, stored procedure updates, SQL Agent jobs, appsettings/env changes and cache/queue steps that must be run by hand end up scattered across repos and notes, and under pressure it's easy to skip one or run it against the wrong database. I wanted to solve this with a desktop app that needs no cloud or extra services and carries no Electron weight.",
+      },
+      solution: {
+        tr: "Tek bir .NET 10 süreci içinde gömülü ASP.NET Core Minimal API'yi, yerel SQLite'ı (WAL) ve işletim sisteminin kendi WebView'ını (Photino.NET: macOS'ta WKWebView, Windows'ta WebView2) çalıştırdım; React 19 arayüzü bu API ile 127.0.0.1 üzerinden konuşuyor. Scriptler production'da otomatik çalışmıyor, yalnızca tek tıkla kopyalanıyor. Stored Procedure güncellemelerinde canlıdaki eski sürümü yedek olarak saklayıp yeni sürümle Monaco Diff Editor'da yan yana karşılaştırıyorum. Ayrı bir MCP sunucusu (stdio / JSON-RPC 2.0) aynı SQLite dosyasına yazıyor; böylece başka bir repoda AI ile SP yazarken \"geçiş notlarına ekle\" demek yetiyor. Uygulamayı macOS'ta .app, Windows'ta tek dosya .exe olarak paketliyorum.",
+        en: "I run an embedded ASP.NET Core Minimal API, a local SQLite database (WAL) and the OS's own WebView (Photino.NET: WKWebView on macOS, WebView2 on Windows) inside a single .NET 10 process; the React 19 UI talks to that API over 127.0.0.1. Scripts never run against production automatically; they are only copied with one click. For stored procedure updates I keep the live version as a backup and compare it side by side with the new one in the Monaco diff editor. A separate MCP server (stdio / JSON-RPC 2.0) writes to the same SQLite file, so while writing a stored procedure with an AI assistant in another repo, asking it to add the script to the release notes is enough. The app ships as a .app on macOS and a single-file .exe on Windows.",
+      },
+      keyFeatures: {
+        tr: [
+          "Repo başına bekleyen iş sayısı, hedef veritabanı etiketi (MSSQL, PostgreSQL, Redis…) ve riskli adım uyarısı; ⌘N ile saniyeler içinde not ekleme",
+          "SQL, SP, SQL Job, CLI, Config ve manuel adım türleri; PRE → DEPLOY → POST aşamaları ve sürükle-bırakla kilitlenen çalışma sırası",
+          "Çevrimdışı Monaco editör: T-SQL ve PostgreSQL renklendirme, otomatik tamamlama, tek tık formatlama ve eski SP yedeğiyle yan yana Diff",
+          "Çoklu repo seçilen Canlı Geçiş Modu, Bekliyor → Stage OK → Canlı OK onay akışı, Markdown rapor ve geçiş geçmişi; Claude ve Gemini için MCP sunucusu ve Skill",
+        ],
+        en: [
+          "Pending count per repo, target database tags (MSSQL, PostgreSQL, Redis…) and risky-step warnings; add a note in seconds with ⌘N",
+          "SQL, stored procedure, SQL Agent job, CLI, config and manual step types, ordered by PRE → DEPLOY → POST phases and locked with drag and drop",
+          "Offline Monaco editor with T-SQL and PostgreSQL highlighting, autocomplete, one-click formatting and a side-by-side diff against the old SP backup",
+          "Multi-repo Release Mode, a Pending → Stage OK → Live OK confirmation flow, Markdown reports and release history; an MCP server and Skill for Claude and Gemini",
+        ],
+      },
+      metrics: [
+        { label: { tr: "Mimari", en: "Architecture" }, value: { tr: ".NET 10 · Tek Süreç", en: ".NET 10 · Single Process" } },
+        { label: { tr: "Depolama", en: "Storage" }, value: { tr: "Yerel SQLite", en: "Local SQLite" } },
+        { label: { tr: "AI Entegrasyonu", en: "AI Integration" }, value: { tr: "MCP Sunucusu · 7 Araç", en: "MCP Server · 7 Tools" } },
+        { label: { tr: "Platform", en: "Platforms" }, value: "macOS · Windows" },
+      ],
+    },
+  },
+  {
     id: "sql-formatter",
     title: "SQL List Formatter",
     year: "2025",
