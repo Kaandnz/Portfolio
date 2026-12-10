@@ -106,6 +106,17 @@ export const projectImages: Record<string, ProjectImage> = {
       en: "NoDoomScroll phone screen: protection status, daily summary and feeds to block",
     },
   },
+  // Not from scripts/crop-shots.mjs: the app repo's own docs/screenshots/workspace-dark.png, re-encoded whole.
+  "gecis-notlari": {
+    src: "/images/projects/gecis-notlari.webp",
+    width: 1024,
+    height: 640,
+    shape: "landscape",
+    alt: {
+      tr: "Geçiş Notları koyu tema: repo listesi, PRE / DEPLOY / POST sırasıyla bekleyen işler ve SQL Agent Job script editörü",
+      en: "Geçiş Notları in dark theme: repo list, pending items grouped by PRE / DEPLOY / POST and the SQL Agent Job script editor",
+    },
+  },
   "sql-formatter": {
     src: "/images/projects/sql-formatter.webp",
     width: 1376,

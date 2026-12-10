@@ -6,7 +6,7 @@ import { projectsData, type ProjectItem } from "@/data/portfolioData";
 import { projectImages } from "@/data/projectImages";
 import { useLanguage } from "@/context/LanguageContext";
 import Hero from "@/components/hero/Hero";
-import { EnterpriseFeature, ProductCell } from "./ProjectCard";
+import { EnterpriseFeature, ProductCell, type WideRange } from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
 import { frameRatio } from "./ProjectShot";
 
@@ -21,7 +21,19 @@ const own = projectsData.filter((p) => !isWork(p));
 const modalOrder = [...work, ...own];
 
 const webAiIds = new Set(["dailyrota", "squadvoice", "sql-game", "elementa"]);
-const nativeIds = new Set(["koi-theme", "dnz-market", "nodoomscroll", "sql-formatter"]);
+const nativeIds = new Set(["koi-theme", "dnz-market", "nodoomscroll", "gecis-notlari", "sql-formatter"]);
+
+/** The last card of the standard grid (2 columns from sm, 3 from lg) lies flat where it would sit alone. */
+function standardWide(index: number, count: number): WideRange | undefined {
+  if (index !== count - 1) return undefined;
+  const loneSm = count % 2 === 1;
+  const loneLg = count % 3 === 1;
+  return loneSm && loneLg ? "sm" : loneSm ? "sm-lg" : loneLg ? "lg" : undefined;
+}
+
+/** The last card of the 2-column featured grid lies flat when the count is odd. */
+const featuredWide = (index: number, count: number): WideRange | undefined =>
+  index === count - 1 && count % 2 === 1 ? "md" : undefined;
 
 const workRatio = frameRatio(work.map((p) => projectImages[p.id]));
 const ownRatio = frameRatio(own.map((p) => projectImages[p.id]));
@@ -47,8 +59,8 @@ export default function Projects() {
 
   const filters: { id: OwnFilter; label: string; count: number }[] = [
     { id: "all", label: t.projects.filterAll, count: own.length },
-    { id: "webai", label: t.projects.filterWebAi, count: 4 },
-    { id: "native", label: t.projects.filterNative, count: 4 },
+    { id: "webai", label: t.projects.filterWebAi, count: webAiIds.size },
+    { id: "native", label: t.projects.filterNative, count: nativeIds.size },
   ];
 
   const filteredOwn =
@@ -155,15 +167,28 @@ export default function Projects() {
                   ))}
                 </div>
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {filteredOwn.slice(2).map((p) => (
-                    <ProductCell key={p.id} project={p} ratio={ownRatio} onOpen={(btn) => openCase(p, btn)} />
+                  {filteredOwn.slice(2).map((p, i, rest) => (
+                    <ProductCell
+                      key={p.id}
+                      project={p}
+                      ratio={ownRatio}
+                      wide={standardWide(i, rest.length)}
+                      onOpen={(btn) => openCase(p, btn)}
+                    />
                   ))}
                 </div>
               </div>
             ) : (
               <div className="grid gap-6 md:grid-cols-2">
-                {filteredOwn.map((p) => (
-                  <ProductCell key={p.id} project={p} ratio={ownRatio} featured onOpen={(btn) => openCase(p, btn)} />
+                {filteredOwn.map((p, i) => (
+                  <ProductCell
+                    key={p.id}
+                    project={p}
+                    ratio={ownRatio}
+                    featured
+                    wide={featuredWide(i, filteredOwn.length)}
+                    onOpen={(btn) => openCase(p, btn)}
+                  />
                 ))}
               </div>
             )}
