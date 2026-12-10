@@ -1,5 +1,7 @@
 "use client";
 
+import type { CSSProperties } from "react";
+import { Building2 } from "lucide-react";
 import { type ProjectItem } from "@/data/portfolioData";
 import { projectImages } from "@/data/projectImages";
 import { useLanguage } from "@/context/LanguageContext";
@@ -80,7 +82,7 @@ export function EnterpriseFeature({
 
       <div className={cn("min-w-0 lg:col-span-7", reverse && "lg:order-1")}>
         <div className="surface-card rounded-2xl p-2 sm:p-2.5">
-          {image && (
+          {image ? (
             <ProjectShot
               image={image}
               alt={image.alt[language]}
@@ -88,10 +90,40 @@ export function EnterpriseFeature({
               loading={loading}
               className="rounded-xl border-line/70"
             />
+          ) : (
+            project.internal && <InternalPanel ratio={ratio} />
           )}
         </div>
       </div>
     </article>
+  );
+}
+
+/**
+ * Stands in for the screenshot of an internal company app: says it is internal and why
+ * there is no screenshot, without walking through what the app does. With a ratio it keeps
+ * the screenshot frame's shape from lg so the row lines up with its neighbours.
+ */
+export function InternalPanel({ ratio }: { ratio?: number }) {
+  const { t } = useLanguage();
+
+  return (
+    <div
+      className={cn(
+        "flex flex-col items-center justify-center rounded-xl border border-line/70 bg-stage px-6 py-10 text-center",
+        ratio && "lg:aspect-(--panel-ratio) lg:py-6",
+      )}
+      style={ratio ? ({ "--panel-ratio": ratio } as CSSProperties) : undefined}
+    >
+      <span
+        aria-hidden="true"
+        className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-surface-elevated text-accent"
+      >
+        <Building2 size={19} strokeWidth={1.75} />
+      </span>
+      <p className="mt-4 text-[17px] font-semibold tracking-[-0.015em] text-ink">{t.projects.internalLabel}</p>
+      <p className="mt-1.5 max-w-[38ch] text-[13.5px] leading-[1.55] text-ink-secondary">{t.projects.internalNote}</p>
+    </div>
   );
 }
 

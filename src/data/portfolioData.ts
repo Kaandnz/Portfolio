@@ -16,7 +16,10 @@ export interface ProjectItem {
   liveLabel?: LocalizedString;
   githubUrl?: string;
   accentColor: string;
-  image: string;
+  /** Omitted for internal company apps whose screens can't be shared. */
+  image?: string;
+  /** An internal company app: no screenshot or links; its row shows an "internal app" panel instead. */
+  internal?: boolean;
   caseStudy: {
     overview: LocalizedString;
     challenge: LocalizedString;
@@ -183,6 +186,69 @@ export const projectsData: ProjectItem[] = [
         { label: { tr: "Optimizasyon", en: "Route Engine" }, value: { tr: "Dinamik Rota", en: "Dynamic Routing" } },
         { label: { tr: "Entegrasyon", en: "ERP Connect" }, value: "SAP & Panorama" },
         { label: { tr: "Veritabanı", en: "Database" }, value: "PostgreSQL" },
+      ],
+    },
+  },
+  // Internal app: no screenshot or links on purpose; its row shows an "internal app" panel instead.
+  // Kept light on what the app does: the point is that Kağan builds internal company apps.
+  // Claims only his part (approval back end, some portal screens), checked against git history.
+  {
+    id: "duzey-iskonto-talep",
+    title: {
+      tr: "İskonto Talep: Kurum İçi Onay Portalı",
+      en: "İskonto Talep: Internal Approval Portal",
+    },
+    year: "2025",
+    internal: true,
+    category: {
+      tr: "Kurum İçi Uygulama / Full Stack",
+      en: "Internal App / Full Stack",
+    },
+    role: {
+      tr: "Yazılım Geliştirici @ Düzey",
+      en: "Software Developer @ Düzey",
+    },
+    tagline: {
+      tr: "Satış ekiplerinin iskonto ve özel fiyat taleplerini onaya gönderdiği, Düzey çalışanlarına özel kurum içi portal.",
+      en: "An internal Düzey portal where sales teams send discount and special price requests for approval.",
+    },
+    description: {
+      tr: "Düzey çalışanlarının kullandığı kurum içi bir uygulama: satış ekipleri iskonto ve özel fiyat taleplerini buradan onaya gönderiyor. Next.js 16 ön yüzü ve .NET 9 / nopCommerce arka ucuyla çalışıyor; onay sisteminin arka ucunun büyük kısmını ve portalın bazı ekranlarını ben geliştirdim.",
+      en: "An internal app used by Düzey staff: sales teams send discount and special price requests for approval through it. It runs on a Next.js 16 front end and a .NET 9 / nopCommerce back end; I built most of the approval back end and some of the portal's screens.",
+    },
+    technologies: [".NET 9", "C#", "Next.js 16", "TypeScript", "nopCommerce", "Panorama"],
+    accentColor: "#8b5cf6",
+    caseStudy: {
+      overview: {
+        tr: "Düzey'in satış ekipleri, bölge müdürleri ve finans onaycıları için geliştirilen kurum içi iskonto ve özel fiyat onay portalı.",
+        en: "An internal discount and special price approval portal for Düzey's sales teams, regional managers and finance approvers.",
+      },
+      challenge: {
+        tr: "Farklı kurallara bağlı talepleri doğru kişilere onaylatmak ve onaylanan iskontoları Panorama'ya güvenilir şekilde aktarmak.",
+        en: "Getting requests that follow different rules approved by the right people, and passing approved discounts to Panorama reliably.",
+      },
+      solution: {
+        tr: "Onay sisteminin arka ucunu .NET 9 üzerinde geliştirdim: kademeli onay akışı, onay kuralları ve bunları yöneten admin paneli, Panorama aktarımı ve bildirimler. Next.js portalında da talep detayı ekranlarına katkı verdim.",
+        en: "I built the approval back end on .NET 9: the multi-level approval flow, the approval rules and the admin panel that manages them, the Panorama transfer and notifications. I also contributed to the request detail screens in the Next.js portal.",
+      },
+      keyFeatures: {
+        tr: [
+          "Kademeli onay akışı ve onay kuralları",
+          "Onay kurallarını yöneten admin paneli",
+          "Panorama aktarımı ve push / e-posta bildirimleri",
+          "Next.js portalında talep detayı ekranları",
+        ],
+        en: [
+          "Multi-level approval flow and approval rules",
+          "Admin panel for managing the approval rules",
+          "Panorama transfer and push / email notifications",
+          "Request detail screens in the Next.js portal",
+        ],
+      },
+      metrics: [
+        { label: { tr: "Kullanım", en: "Used by" }, value: { tr: "Kurum İçi", en: "Internal" } },
+        { label: { tr: "Arka Uç", en: "Back End" }, value: ".NET 9" },
+        { label: { tr: "Ön Yüz", en: "Front End" }, value: "Next.js 16" },
       ],
     },
   },

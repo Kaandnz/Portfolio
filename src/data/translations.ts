@@ -68,7 +68,7 @@ export const translations = {
     projects: {
       heading1: "İşte ve kendi adıma",
       heading2: "geliştirdiklerim",
-      workSubtitle: "Düzey'de geliştirilmesinde yer aldığım, canlıda çalışan kurumsal B2B, e-ticaret ve rota optimizasyonu sistemleri.",
+      workSubtitle: "Düzey'de geliştirilmesinde yer aldığım, canlıda çalışan kurumsal B2B, e-ticaret ve rota optimizasyonu sistemleriyle kurum içi uygulamalar.",
       subtitle: "Tarayıcıda çalışan SQL ve kimya laboratuvarlarından P2P WebRTC iletişim platformuna, Android ve macOS uygulamalarına.",
       filterAll: "Tümü",
       filterWebAi: "Web & AI",
@@ -90,6 +90,8 @@ export const translations = {
       workTitle: "İşte · Düzey",
       ownTitle: "Kendi ürünlerim",
       liveSite: "Canlı site",
+      internalLabel: "Kurum içi uygulama",
+      internalNote: "Şirket verisi içerdiği için ekran görüntüsü paylaşılmıyor.",
     },
     skills: {
       heading1: "Teknolojiler &",
@@ -195,7 +197,7 @@ export const translations = {
     projects: {
       heading1: "Built at work",
       heading2: "and on my own",
-      workSubtitle: "Production B2B, e-commerce and fleet route optimization platforms I've helped build at Düzey.",
+      workSubtitle: "Production B2B, e-commerce and fleet route optimization platforms, plus internal company apps, I've helped build at Düzey.",
       subtitle: "From browser-native SQL & chemistry engines to P2P WebRTC communication and native Android and macOS tools.",
       filterAll: "All",
       filterWebAi: "Web & AI",
@@ -217,6 +219,8 @@ export const translations = {
       workTitle: "At work · Düzey",
       ownTitle: "My own products",
       liveSite: "Live site",
+      internalLabel: "Internal company app",
+      internalNote: "Screenshots aren't shared because they contain company data.",
     },
     skills: {
       heading1: "Stack &",
