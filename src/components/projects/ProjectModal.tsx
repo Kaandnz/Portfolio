@@ -9,6 +9,7 @@ import { pick } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import ProjectShot, { frameRatio } from "./ProjectShot";
 import { ExternalLink } from "./ProjectActions";
+import { InternalPanel } from "./ProjectCard";
 import styles from "./ProjectModal.module.css";
 
 const TITLE_ID = "case-study-title";
@@ -149,6 +150,11 @@ export default function ProjectModal({
                 loading="eager"
                 decoding="auto"
               />
+            )}
+            {!image && project.internal && (
+              <div className="mt-5">
+                <InternalPanel />
+              </div>
             )}
 
             <div className="mt-6 border-t border-line">

@@ -13,9 +13,11 @@ import { frameRatio } from "./ProjectShot";
 type OwnFilter = "all" | "webai" | "native";
 
 const isWork = (p: ProjectItem) => p.id.startsWith("duzey-");
+// B2B & e-commerce leads, the fleet & route platform comes second, the discount approval portal third.
 const work = [
-  projectsData.find((p) => p.id === "duzey-route-opt")!,
   projectsData.find((p) => p.id === "duzey-sfa-b2b")!,
+  projectsData.find((p) => p.id === "duzey-route-opt")!,
+  projectsData.find((p) => p.id === "duzey-iskonto-talep")!,
 ];
 const own = projectsData.filter((p) => !isWork(p));
 const modalOrder = [...work, ...own];

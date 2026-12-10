@@ -10,12 +10,12 @@ import { pick } from "@/lib/i18n";
 import ProjectShot from "@/components/projects/ProjectShot";
 import HeroContact from "./HeroContact";
 
-// SquadVoice stays ahead of Rota here too, matching the own-products order in portfolioData.ts.
-const showcaseIds = ["duzey-route-opt", "duzey-sfa-b2b", "squadvoice", "dailyrota"] as const;
+// B2B leads the Düzey pair, as in the Düzey section; SquadVoice stays ahead of Rota, matching portfolioData.ts.
+const showcaseIds = ["duzey-sfa-b2b", "duzey-route-opt", "squadvoice", "dailyrota"] as const;
 
 const tabShortLabel: Record<(typeof showcaseIds)[number], { tr: string; en: string }> = {
-  "duzey-route-opt": { tr: "Filo & Rota · Düzey", en: "Fleet & Route · Düzey" },
   "duzey-sfa-b2b": { tr: "B2B & E-Ticaret · Düzey", en: "B2B & E-Commerce · Düzey" },
+  "duzey-route-opt": { tr: "Filo & Rota · Düzey", en: "Fleet & Route · Düzey" },
   dailyrota: { tr: "Rota · DailyTracker", en: "Rota · DailyTracker" },
   squadvoice: { tr: "SquadVoice", en: "SquadVoice" },
 };
@@ -30,10 +30,10 @@ export default function Hero({
   onOpenProject: (project: ProjectItem, trigger: HTMLButtonElement) => void;
 }) {
   const { language, t } = useLanguage();
-  const [activeId, setActiveId] = useState<(typeof showcaseIds)[number]>("duzey-route-opt");
+  const [activeId, setActiveId] = useState<(typeof showcaseIds)[number]>(showcaseIds[0]);
   const [now] = experienceData;
 
-  const activeProject = projectsData.find((p) => p.id === activeId) ?? projectsData[1];
+  const activeProject = projectsData.find((p) => p.id === activeId) ?? projectsData[0];
   const activeImage = projectImages[activeProject.id];
   const activeTitle = pick(activeProject.title, language);
 
