@@ -1,51 +1,43 @@
 .sheet {
   margin: auto;
   padding: 0;
-  width: min(860px, calc(100% - 32px));
+  width: min(1040px, calc(100% - 48px));
   max-width: none;
-  max-height: calc(100dvh - 40px);
+  max-height: calc(100dvh - 48px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-radius: 16px;
-  box-shadow:
-    0 32px 90px -16px rgb(0 0 0 / 0.85),
-    0 0 0 1px rgb(255 255 255 / 0.08);
+  box-shadow: 0 40px 120px -20px rgb(0 0 0 / 0.8);
+}
+
+.sheet[open] {
+  view-transition-name: case-sheet;
 }
 
 .sheet::backdrop {
-  background-color: rgb(6 7 9 / 0.78);
-  backdrop-filter: blur(8px);
+  background-color: rgb(9 9 8 / 0.82);
 }
 
+/* Browsers with view transitions animate the sheet through lib/morph.ts instead. */
 @media (prefers-reduced-motion: no-preference) {
-  .sheet[open] {
-    animation: dialog-in var(--duration-dialog, 240ms) var(--ease-expo, cubic-bezier(0.16, 1, 0.3, 1)) both;
-  }
-  .sheet[open]::backdrop {
-    animation: backdrop-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  @supports not (view-transition-name: none) {
+    .sheet[open] {
+      animation: sheet-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
   }
 }
 
-@keyframes dialog-in {
+@keyframes sheet-rise {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.985);
+    transform: translateY(40px);
   }
 }
 
-@keyframes backdrop-in {
-  from {
-    background-color: rgb(6 7 9 / 0);
-  }
-}
-
-@media (max-width: 599px) {
+@media (max-width: 699px) {
   .sheet {
     width: 100%;
     height: 100%;
     max-height: 100%;
-    border-radius: 0;
-    border-width: 0;
   }
 }
 

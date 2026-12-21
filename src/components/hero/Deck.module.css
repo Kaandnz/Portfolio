@@ -1,0 +1,159 @@
+/*
+ * Four mats laid over each other like divider cards. Every card shows at least
+ * its tab; the active one shows in full. Cards never change size: switching only
+ * translates them, so the whole move runs on the compositor.
+ */
+.frame {
+  container-type: inline-size;
+}
+
+.deck {
+  --tab: 56px;
+  --count: 4;
+  --span: calc(var(--count) * var(--tab) + 0.5 * (100cqw - 40px));
+
+  position: relative;
+  height: var(--span);
+  /* clip, not hidden: focusing a card must not scroll the deck sideways. */
+  overflow: clip;
+}
+
+.card {
+  --slide: calc(var(--index) * var(--tab) + var(--after) * (var(--span) - var(--count) * var(--tab)));
+
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: calc(var(--span) - (var(--count) - 1) * var(--tab));
+  border-top: 5px solid var(--color-canvas);
+  background-color: var(--mat);
+  transform: translateY(var(--slide));
+  transition: transform var(--duration-travel) var(--ease-settle);
+}
+
+.card:first-child {
+  border-top-width: 0;
+}
+
+.button {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+}
+
+.button:focus-visible {
+  outline-offset: -5px;
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 51px;
+}
+
+.hint {
+  position: absolute;
+  top: 0;
+  right: 18px;
+  display: flex;
+  height: 51px;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: opacity 240ms var(--ease-settle);
+}
+
+.card:not([data-active]) .hint {
+  opacity: 0;
+}
+
+.shot {
+  top: 51px;
+  right: 0;
+  bottom: 0;
+  left: 18px;
+  transition: translate var(--duration-travel) var(--ease-settle);
+}
+
+.card:not([data-active]) .shot {
+  translate: 0 22px;
+}
+
+@media (min-width: 900px) {
+  .deck {
+    --tab: 134px;
+    --span: 100cqw;
+
+    height: calc(52px + 0.505 * (100cqw - var(--count) * var(--tab)));
+  }
+
+  .card {
+    inset-inline: auto;
+    inset-block: 0;
+    left: 0;
+    width: calc(var(--span) - (var(--count) - 1) * var(--tab));
+    height: auto;
+    border-top-width: 0;
+    border-left: 6px solid var(--color-canvas);
+    transform: translateX(var(--slide));
+  }
+
+  .card:first-child {
+    border-left-width: 0;
+  }
+
+  .label {
+    top: 18px;
+    width: calc(var(--tab) - 30px);
+    line-height: 1.15;
+  }
+
+  .hint {
+    top: auto;
+    right: auto;
+    bottom: 18px;
+    left: 18px;
+    height: auto;
+  }
+
+  .shot {
+    top: 52px;
+    left: calc(var(--tab) - 6px);
+  }
+
+  .card:not([data-active]) .shot {
+    translate: 40px 0;
+  }
+}
+
+/* On arrival the cards are dealt out from behind the edge; the first one, the largest paint, never moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .card:not(:first-child) {
+    animation: deal-down 900ms var(--ease-settle) calc(var(--index) * 70ms) backwards;
+  }
+
+  @media (min-width: 900px) {
+    .card:not(:first-child) {
+      animation-name: deal-across;
+    }
+  }
+}
+
+@keyframes deal-down {
+  from {
+    transform: translateY(calc(var(--slide) + var(--count) * var(--tab)));
+  }
+}
+
+@keyframes deal-across {
+  from {
+    transform: translateX(calc(var(--slide) + var(--count) * var(--tab)));
+  }
+}

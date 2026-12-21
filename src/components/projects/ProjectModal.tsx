@@ -1,70 +1,81 @@
 "use client";
 
-import { useEffect, useRef, type MouseEvent, type ReactNode, type RefObject } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useEffect, useLayoutEffect, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from "react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { type ProjectItem } from "@/data/portfolioData";
 import { projectImages } from "@/data/projectImages";
 import { useLanguage } from "@/context/LanguageContext";
 import { pick } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import ProjectShot, { frameRatio } from "./ProjectShot";
-import { ExternalLink } from "./ProjectActions";
-import { InternalPanel } from "./ProjectCard";
+import Text from "@/components/ui/Text";
+import TextLink from "@/components/ui/TextLink";
 import styles from "./ProjectModal.module.css";
 
 const TITLE_ID = "case-study-title";
 
-const portraitFrame = frameRatio(Object.values(projectImages));
-
-const field = (label: string) => label.replace(/\s*:\s*$/, "");
-
-function Row({ label, children }: { label: string; children: ReactNode }) {
+function Part({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="grid gap-x-6 gap-y-2 border-b border-line py-4 last:border-b-0 min-[640px]:grid-cols-[165px_minmax(0,1fr)]">
-      <h3 className="pt-0.5 text-[12px] font-medium tracking-[0.02em] text-ink-muted">{label}</h3>
-      <div className="min-w-0">{children}</div>
+    <section className="mt-9">
+      <h3 className="text-[20px] leading-[1.25] font-semibold tracking-[-0.01em]">{title}</h3>
+      <div className="mt-2.5 text-[16.5px] leading-[1.65] text-ink-secondary">{children}</div>
     </section>
   );
 }
 
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="border-t border-line py-3">
+      <dt className="text-[14.5px] text-ink-muted">{label}</dt>
+      <dd className="mt-0.5 text-[16px] leading-[1.5]">{children}</dd>
+    </div>
+  );
+}
+
+const barButton =
+  "inline-flex min-h-11 cursor-pointer items-center gap-1.5 px-2 text-[15.5px] font-medium text-ink-secondary transition-colors duration-(--duration-snap) hover:text-ink";
+
 export default function ProjectModal({
+  ref,
   project,
   index,
   total,
   onStep,
-  onClose,
+  onRequestClose,
   returnFocusTo,
 }: {
+  ref: RefObject<HTMLDialogElement | null>;
   project: ProjectItem | null;
   index: number;
   total: number;
   onStep: (delta: number) => void;
-  onClose: () => void;
+  onRequestClose: () => void;
   returnFocusTo: RefObject<HTMLElement | null>;
 }) {
   const { language, t } = useLanguage();
-  const ref = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  // Layout effect: lib/morph.ts takes its "after" snapshot right after this render.
+  useLayoutEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
     if (project && !dialog.open) dialog.showModal();
-    if (project && dialog.open) dialog.scrollTop = 0;
+    if (project) dialog.scrollTop = 0;
     if (!project && dialog.open) dialog.close();
-  }, [project]);
+  }, [project, ref]);
 
   useEffect(() => {
     if (!project) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") onStep(-1);
-      if (e.key === "ArrowRight") onStep(1);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === "ArrowLeft") onStep(-1);
+      if (event.key === "ArrowRight") onStep(1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [project, onStep]);
 
-  const handleClose = () => {
-    onClose();
+  const handleClosed = () => {
+    // Closed by the browser itself (a second Esc press): bring the state in line.
+    if (project) onRequestClose();
     const opener = returnFocusTo.current;
     if (opener && document.activeElement !== opener) opener.focus({ preventScroll: true });
   };
@@ -78,152 +89,136 @@ export default function ProjectModal({
       event.clientX <= box.right &&
       event.clientY >= box.top &&
       event.clientY <= box.bottom;
-    if (!inside) dialog.close();
+    if (!inside) onRequestClose();
   };
 
   const image = project ? projectImages[project.id] : undefined;
-  const features = project?.caseStudy.keyFeatures[language] ?? [];
-  const trackLabel = project?.id.startsWith("duzey-") ? "Düzey" : t.projects.ownTitle;
+  const portrait = image?.shape === "portrait";
 
   return (
     <dialog
       ref={ref}
       aria-labelledby={TITLE_ID}
-      onClose={handleClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        onRequestClose();
+      }}
+      onClose={handleClosed}
       onClick={handleClick}
-      className={cn(styles.sheet, "border border-line-strong bg-surface text-ink")}
+      className={cn(styles.sheet, "bg-surface text-ink")}
     >
       {project && (
         <>
-          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-line bg-surface/90 px-4 py-2.5 backdrop-blur-md sm:px-6">
-            <div className="flex items-center gap-2">
+          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-surface px-3 py-1.5 sm:px-8">
+            <div className="flex items-center gap-1 sm:-ml-2 sm:gap-3">
               <button
                 type="button"
                 onClick={() => onStep(-1)}
-                className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-line bg-surface-elevated/80 px-2.5 text-[12px] font-medium text-ink-secondary transition-colors hover:border-line-strong hover:text-ink"
+                className={barButton}
+                aria-label={t.projects.prevProject}
               >
-                <ChevronLeft size={14} strokeWidth={2} aria-hidden="true" />
+                <ArrowLeft size={17} strokeWidth={2} aria-hidden="true" />
                 <span className="hidden sm:inline">{t.projects.prevProject}</span>
               </button>
-
-              <span className="data-mono px-1 text-[12px] text-ink-muted">
-                {String(index + 1).padStart(2, "0")} / {total}
+              <span className="text-[15px] text-ink-muted tabular-nums">
+                {index + 1} / {total}
               </span>
-
-              <button
-                type="button"
-                onClick={() => onStep(1)}
-                className="inline-flex min-h-9 cursor-pointer items-center gap-1 rounded-lg border border-line bg-surface-elevated/80 px-2.5 text-[12px] font-medium text-ink-secondary transition-colors hover:border-line-strong hover:text-ink"
-              >
+              <button type="button" onClick={() => onStep(1)} className={barButton} aria-label={t.projects.nextProject}>
                 <span className="hidden sm:inline">{t.projects.nextProject}</span>
-                <ChevronRight size={14} strokeWidth={2} aria-hidden="true" />
+                <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
               </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => ref.current?.close()}
-              className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-line bg-surface-elevated/80 px-3 text-[12.5px] font-medium text-ink-secondary transition-colors hover:border-line-strong hover:text-ink"
-            >
-              <X size={15} strokeWidth={2} aria-hidden="true" />
-              <span>{t.a11y.close}</span>
+            <button type="button" onClick={onRequestClose} className={cn(barButton, "sm:-mr-2")}>
+              {t.a11y.close}
+              <X size={18} strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
 
-          <div className="px-5 pt-6 pb-8 sm:px-7">
-            <h2
-              id={TITLE_ID}
-              className="text-[clamp(24px,3.2vw,34px)] leading-[1.16] font-semibold tracking-[-0.03em] text-balance text-ink"
-            >
+          <div
+            className={cn("mat", image ? "px-5 pt-6 sm:px-14 sm:pt-12" : "flex min-h-48 items-end p-6 sm:p-9")}
+            style={{ "--mat": project.mat } as CSSProperties}
+          >
+            {image ? (
+              <div
+                data-shot
+                className={cn(
+                  "mx-auto overflow-hidden shadow-[0_18px_44px_-14px_rgb(0_0_0/0.5)]",
+                  portrait ? "w-[min(260px,70%)] rounded-t-[18px]" : "rounded-t-[7px]",
+                )}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={image.src}
+                  width={image.width}
+                  height={image.height}
+                  alt={image.alt[language]}
+                  className="block h-auto w-full"
+                />
+              </div>
+            ) : (
+              <p className="max-w-[34ch] text-[19px] leading-[1.4] font-medium sm:text-[22px]">
+                {t.projects.internalNote}
+              </p>
+            )}
+          </div>
+
+          <div className="px-5 pt-8 pb-12 sm:px-8 sm:pt-10 sm:pb-16">
+            <h2 id={TITLE_ID} className="text-[clamp(30px,4vw,46px)] leading-[1.05] font-semibold tracking-[-0.025em]">
               {pick(project.title, language)}
             </h2>
-            <p className="data-mono mt-2 text-[12.5px] text-accent">
-              {trackLabel} · {project.category[language]} · {project.year}
-            </p>
 
-            {image && (
-              <ProjectShot
-                className="mt-5 border-line-strong"
-                image={image}
-                alt={image.alt[language]}
-                ratio={image.shape === "portrait" ? portraitFrame : image.width / image.height}
-                loading="eager"
-                decoding="auto"
-              />
-            )}
-            {!image && project.internal && (
-              <div className="mt-5">
-                <InternalPanel />
-              </div>
-            )}
-
-            <div className="mt-6 border-t border-line">
-              <Row label={t.projects.theVision}>
-                <p className="max-w-[65ch] text-[15px] leading-[1.6] text-ink">{project.caseStudy.overview[language]}</p>
-              </Row>
-
-              <Row label={t.projects.theChallenge}>
-                <p className="max-w-[65ch] text-[15px] leading-[1.6] text-ink-secondary">
-                  {project.caseStudy.challenge[language]}
+            <div className="mt-5 grid gap-x-14 gap-y-10 min-[860px]:grid-cols-[minmax(0,1fr)_260px]">
+              <div className="max-w-[66ch]">
+                <p className="text-[19px] leading-[1.55]">
+                  <Text>{project.caseStudy.overview[language]}</Text>
                 </p>
-              </Row>
 
-              <Row label={t.projects.theSolution}>
-                <p className="max-w-[65ch] text-[15px] leading-[1.6] text-ink-secondary">
-                  {project.caseStudy.solution[language]}
-                </p>
-              </Row>
-
-              {features.length > 0 && (
-                <Row label={t.projects.keyHighlights}>
-                  <ul className="max-w-[65ch] list-disc space-y-1.5 pl-4 text-[14.5px] leading-[1.58] text-ink-secondary marker:text-ink-muted">
-                    {features.map((feature) => (
-                      <li key={feature}>{feature}</li>
-                    ))}
-                  </ul>
-                </Row>
-              )}
-
-              {project.caseStudy.metrics.length > 0 && (
-                <Row label={t.projects.verifiedMetrics}>
-                  <dl className="grid max-w-[65ch] gap-3 sm:grid-cols-2">
-                    {project.caseStudy.metrics.map((metric) => (
-                      <div
-                        key={metric.label.en}
-                        className="rounded-lg border border-line bg-surface-elevated/60 px-3.5 py-2.5"
-                      >
-                        <dt className="text-[11.5px] text-ink-muted">{metric.label[language]}</dt>
-                        <dd className="data-mono mt-0.5 text-[13px] font-medium text-ink">
-                          {pick(metric.value, language)}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </Row>
-              )}
-
-              <Row label={field(t.projects.techStack)}>
-                <p className="data-mono max-w-[65ch] text-[13px] leading-[1.6] text-ink-secondary">
-                  {project.technologies.join(" · ")}
-                </p>
-              </Row>
-
-              {(project.liveUrl || project.githubUrl) && (
-                <Row label={field(t.projects.externalDestinations)}>
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                {(project.liveUrl || project.githubUrl) && (
+                  <div className="mt-3 flex flex-wrap items-center gap-x-6">
                     {project.liveUrl && (
-                      <ExternalLink href={project.liveUrl}>
-                        {project.liveLabel?.[language] ?? t.projects.launchSite}
-                      </ExternalLink>
+                      <TextLink href={project.liveUrl}>{project.liveLabel?.[language] ?? t.projects.liveSite}</TextLink>
                     )}
                     {project.githubUrl && (
-                      <ExternalLink href={project.githubUrl} lang="en">
-                        {t.projects.githubRepo}
-                      </ExternalLink>
+                      <TextLink href={project.githubUrl} lang="en">
+                        {t.projects.source}
+                      </TextLink>
                     )}
                   </div>
-                </Row>
-              )}
+                )}
+
+                <Part title={t.projects.challenge}>
+                  <p>
+                    <Text>{project.caseStudy.challenge[language]}</Text>
+                  </p>
+                </Part>
+                <Part title={t.projects.solution}>
+                  <p>
+                    <Text>{project.caseStudy.solution[language]}</Text>
+                  </p>
+                </Part>
+                <Part title={t.projects.features}>
+                  <ul className="list-disc space-y-2 pl-5 marker:text-ink-muted">
+                    {project.caseStudy.keyFeatures[language].map((feature) => (
+                      <li key={feature}>
+                        <Text>{feature}</Text>
+                      </li>
+                    ))}
+                  </ul>
+                </Part>
+              </div>
+
+              <dl className="self-start border-b border-line min-[860px]:mt-1.5">
+                <Fact label={t.projects.year}>{project.year}</Fact>
+                <Fact label={t.projects.kind}>
+                  <Text>{project.category[language]}</Text>
+                </Fact>
+                {project.caseStudy.metrics.map((metric) => (
+                  <Fact key={metric.label.en} label={metric.label[language]}>
+                    {pick(metric.value, language)}
+                  </Fact>
+                ))}
+                <Fact label={t.projects.technologies}>{project.technologies.join(", ")}</Fact>
+              </dl>
             </div>
           </div>
         </>
