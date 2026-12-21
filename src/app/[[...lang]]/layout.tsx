@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { IBM_Plex_Mono, Inter } from "next/font/google";
+import { Familjen_Grotesk } from "next/font/google";
 import "../globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import MotionProvider from "@/components/ui/MotionProvider";
@@ -8,16 +8,9 @@ import { languageFromSegments, languagePaths, languageRedirectScript } from "@/l
 import { scrollRestoreScript } from "@/lib/scrollAnchor";
 
 // latin-ext carries the Turkish glyphs (ğ, ş, ı, İ, ö, ü, ç)
-const inter = Inter({
+const familjen = Familjen_Grotesk({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-plex-mono",
+  variable: "--font-familjen",
   display: "swap",
 });
 
@@ -30,13 +23,13 @@ export function generateStaticParams() {
 
 const meta = {
   tr: {
-    title: "Kağan Deniz — Full Stack Geliştirici",
+    title: "Kağan Deniz, Full Stack Geliştirici",
     description:
       "Ben Kağan Deniz, İstanbul'da Full Stack Geliştiriciyim. Düzey'de .NET Core / C# ve Java Spring Boot ile B2B, e-ticaret ve rota optimizasyonu sistemleri geliştiriyorum; kendi zamanımda WebRTC, yapay zekâ, Android ve macOS üzerinde ürünler yayınlıyorum.",
     locale: "tr_TR",
   },
   en: {
-    title: "Kağan Deniz — Full Stack Developer",
+    title: "Kağan Deniz, Full Stack Developer",
     description:
       "I'm Kağan Deniz, a Full Stack Developer in Istanbul. I build B2B, e-commerce and route optimization systems at Düzey with .NET Core / C# and Java Spring Boot, and ship my own products across WebRTC, AI, Android and macOS.",
     locale: "en_US",
@@ -66,12 +59,15 @@ export async function generateMetadata({ params }: LayoutParams): Promise<Metada
       locale: m.locale,
       alternateLocale: lang === "tr" ? "en_US" : "tr_TR",
       type: "website",
+      images: [{ url: `/images/og-${lang}.jpg`, width: 1200, height: 630, alt: m.title }],
     },
+    // X fills in title, description and image from openGraph.
+    twitter: { card: "summary_large_image" },
   };
 }
 
 export const viewport: Viewport = {
-  themeColor: "#08090a",
+  themeColor: "#111110",
   colorScheme: "dark",
 };
 
@@ -80,7 +76,7 @@ export default async function RootLayout({ children, params }: LayoutParams & { 
   if (!lang) notFound();
 
   return (
-    <html lang={lang} className={`${inter.variable} ${ibmPlexMono.variable}`}>
+    <html lang={lang} className={familjen.variable}>
       <body>
         {lang === "tr" && (
           // Before first paint: send saved-English or non-Turkish first-time visitors to /en/.

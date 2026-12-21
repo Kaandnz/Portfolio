@@ -15,10 +15,9 @@ export interface ProjectItem {
   /** Overrides the default live-link label, e.g. when the link is a company site rather than the app itself. */
   liveLabel?: LocalizedString;
   githubUrl?: string;
-  accentColor: string;
-  /** Omitted for internal company apps whose screens can't be shared. */
-  image?: string;
-  /** An internal company app: no screenshot or links; its row shows an "internal app" panel instead. */
+  /** Colour of the mat behind the screenshot, taken from the product's own interface. */
+  mat: string;
+  /** An internal company app: no screenshot or links; its mat carries a short note instead. */
   internal?: boolean;
   caseStudy: {
     overview: LocalizedString;
@@ -36,7 +35,6 @@ export interface ExperienceItem {
   company: string | LocalizedString;
   period: { tr: string; en: string };
   location: { tr: string; en: string };
-  description: { tr: string; en: string };
   achievements: { tr: string[]; en: string[] };
   technologies: string[];
 }
@@ -50,32 +48,23 @@ export interface EducationItem {
 
 export const personalInfo = {
   name: "Kağan Deniz",
-  title: {
-    tr: "Full Stack Geliştirici",
-    en: "Full Stack Developer",
-  },
-  location: "Istanbul, Turkey",
   email: "konmdeniz@gmail.com",
   phone: "+90 532 389 5097",
   github: "https://github.com/Kaandnz",
   linkedin: "https://www.linkedin.com/in/ka%C4%9Fandeniz/",
-  bio: {
-    tr: "Java Spring Boot, .NET Core, C# ve modern web teknolojileriyle (Angular, React) kurumsal çözümler, B2B platformları, e-ticaret sistemleri ve rota optimizasyonu uygulamaları geliştiren Full Stack Geliştirici. SAP ve Panorama kurumsal entegrasyonları, nopCommerce e-ticaret mimarileri, PostgreSQL & SQL Server veritabanı optimizasyonları, test otomasyonu (Selenium) ve CI/CD süreçleri (Jenkins) konularında deneyim. Temiz kod, mikroservis mimarileri ve uçtan uca ürün teslimatına odaklanan mühendislik yaklaşımı.",
-    en: "Full Stack Developer building enterprise solutions, B2B platforms, e-commerce systems, and route optimization applications with Java Spring Boot, .NET Core, C#, and modern web technologies (Angular, React). Experience with enterprise SAP and Panorama integrations, nopCommerce e-commerce, PostgreSQL & SQL Server database optimization, test automation (Selenium), and CI/CD (Jenkins). Focused on clean code, microservice architectures, and end-to-end product delivery.",
-  },
 };
 
 export const projectsData: ProjectItem[] = [
   {
     id: "duzey-sfa-b2b",
     title: {
-      tr: "Kurumsal B2B & E-Ticaret Altyapısı",
-      en: "Enterprise B2B & E-Commerce Infrastructure",
+      tr: "B2B ve e-ticaret platformu",
+      en: "B2B and e-commerce platform",
     },
     year: "2025",
     category: {
-      tr: "Kurumsal B2B & E-Ticaret / Backend",
-      en: "Enterprise B2B & E-Commerce / Backend",
+      tr: "Kurumsal B2B ve e-ticaret",
+      en: "Enterprise B2B and e-commerce",
     },
     role: {
       tr: "Yazılım Geliştirici @ Düzey",
@@ -86,13 +75,12 @@ export const projectsData: ProjectItem[] = [
       en: "Order, customer, pricing and discount management on nopCommerce, with payment systems and SAP / Panorama integrations.",
     },
     description: {
-      tr: "Düzey'de C# ve ASP.NET Core ile nopCommerce altyapısı üzerinde çalıştığım iki sistem: sipariş, müşteri, fiyat ve indirim yönetimiyle SAP ve Panorama entegrasyonlarını kapsayan kurumsal B2B platformu ve ödeme sistemleri entegrasyonlu Düzey e-ticaret altyapısı.",
-      en: "Enterprise B2B and e-commerce platforms I work on at Düzey, built on nopCommerce with C# and ASP.NET Core. They cover order processing, customer pricing, tiered discount rules, payment system integrations, and SAP/Panorama synchronization.",
+      tr: "nopCommerce üzerinde, C# ve ASP.NET Core ile çalıştığım iki sistem. Biri sipariş, müşteri, fiyat ve indirimleri yöneten B2B platformu; diğeri online ödeme alan Düzey e-ticaret sitesi. İkisi de Panorama ile konuşuyor, B2B tarafında SAP de var.",
+      en: "Two systems I work on with C# and ASP.NET Core, both on nopCommerce. One is the B2B platform that handles orders, customers, pricing and discounts; the other is Düzey's e-commerce site, which takes online payments. Both talk to Panorama, and the B2B side talks to SAP too.",
     },
     technologies: [".NET Core", "C#", "ASP.NET Core", "nopCommerce", "MS SQL Server", "Payment Systems", "SAP", "Panorama", "RESTful APIs"],
     liveUrl: "https://www.duzeymarket.com/",
-    accentColor: "#3b82f6",
-    image: "/images/projects/duzey-market.webp",
+    mat: "oklch(0.47 0.15 268)",
     caseStudy: {
       overview: {
         tr: "Düzey'in bayi ve müşterileri için sipariş, dinamik fiyatlandırma, kampanya indirimleri ve online ödeme süreçlerini yürüten B2B ve e-ticaret platformu.",
@@ -108,35 +96,35 @@ export const projectsData: ProjectItem[] = [
       },
       keyFeatures: {
         tr: [
-          "C# ve ASP.NET Core nopCommerce üzerinde sipariş, müşteri, dinamik fiyat ve indirim yönetimi",
-          "Düzey e-ticaret projesinde güvenli ödeme sistemleri, Panorama entegrasyonu ve iş ihtiyaçlarına özel modüller",
-          "SAP ve Panorama kurumsal sistemleriyle çift yönlü sipariş ve stok senkronizasyonu",
-          "Saha operasyonları için merkezi Onay Yönetim Sistemi RESTful API'leri",
+          "nopCommerce üzerinde sipariş, müşteri, dinamik fiyat ve indirim yönetimi",
+          "E-ticaret tarafında ödeme sistemleri, Panorama entegrasyonu ve işe özel modüller",
+          "SAP ve Panorama ile çift yönlü sipariş ve stok senkronizasyonu",
+          "Saha operasyonları için merkezi onay yönetimi API'leri",
         ],
         en: [
-          "Order, customer tier, dynamic pricing, and discount rule management on nopCommerce",
-          "Payment system integration, Panorama synchronization, and custom e-commerce modules",
-          "Bidirectional order and inventory synchronization with SAP and Panorama",
-          "Centralized Approval Management REST API suite automating field workflow approvals",
+          "Order, customer, dynamic pricing and discount management on nopCommerce",
+          "Payment systems, Panorama integration and custom modules on the e-commerce side",
+          "Two-way order and stock synchronization with SAP and Panorama",
+          "Central approval management APIs for field operations",
         ],
       },
       metrics: [
         { label: { tr: "Mimari", en: "Architecture" }, value: "nopCommerce .NET" },
-        { label: { tr: "Entegrasyon", en: "Enterprise Sync" }, value: "SAP & Panorama" },
-        { label: { tr: "Ödeme Altyapısı", en: "Payments" }, value: { tr: "Online Ödeme / POS", en: "Online Payments / POS" } },
+        { label: { tr: "Entegrasyon", en: "Integrations" }, value: { tr: "SAP ve Panorama", en: "SAP and Panorama" } },
+        { label: { tr: "Ödeme", en: "Payments" }, value: { tr: "Online ödeme, POS", en: "Online payments, POS" } },
       ],
     },
   },
   {
     id: "duzey-route-opt",
     title: {
-      tr: "Kurumsal Filo & Rota Optimizasyonu Platformu",
-      en: "Enterprise Fleet & Route Optimization Platform",
+      tr: "Filo ve rota optimizasyonu",
+      en: "Fleet and route optimization",
     },
     year: "2025",
     category: {
-      tr: "Kurumsal Lojistik / Full Stack",
-      en: "Enterprise Logistics / Full Stack",
+      tr: "Kurumsal lojistik",
+      en: "Enterprise logistics",
     },
     role: {
       tr: "Yazılım Geliştirici @ Düzey",
@@ -147,14 +135,13 @@ export const projectsData: ProjectItem[] = [
       en: "Map-based route planning and vehicle and driver management, with distribution management and reporting through SAP and Panorama integrations.",
     },
     description: {
-      tr: "Düzey'de Angular, Java Spring Boot ve PostgreSQL ile geliştirdiğim; rota optimizasyonu, harita üzerinden planlama, araç ve sürücü yönetimi sunan web uygulaması. SAP ve Panorama entegrasyonlarıyla dağıtım süreçlerinin yönetimini ve raporlanmasını sağlıyor.",
-      en: "An enterprise fleet logistics and route optimization web application I develop at Düzey with Angular, Java Spring Boot, and PostgreSQL. It offers route optimization, map-based planning, and vehicle and driver management, with distribution management and reporting through SAP and Panorama integrations.",
+      tr: "Dağıtım araçlarının rotasını harita üzerinden planlayan web uygulaması. Angular, Java Spring Boot ve PostgreSQL ile geliştiriyorum; araç ve sürücü yönetimi, dağıtım takibi ve raporlama da burada, SAP ve Panorama ile bağlantılı.",
+      en: "A web app that plans delivery routes on a map. I develop it with Angular, Java Spring Boot and PostgreSQL. Vehicle and driver management, distribution tracking and reporting live here too, connected to SAP and Panorama.",
     },
     technologies: ["Java Spring Boot", "Angular", "PostgreSQL", "SAP Integration", "Panorama", "RESTful APIs", "Docker"],
     liveUrl: "https://duzey.com.tr",
     liveLabel: { tr: "Düzey (şirket sitesi)", en: "Düzey (company site)" },
-    accentColor: "#06b6d4",
-    image: "/images/projects/route-opt.webp",
+    mat: "oklch(0.5 0.085 158)",
     caseStudy: {
       overview: {
         tr: "Dağıtım araçları için harita üzerinden rota planlama, araç ve sürücü yönetimi ve sevkiyat raporlaması sunan kurumsal web platformu.",
@@ -170,39 +157,39 @@ export const projectsData: ProjectItem[] = [
       },
       keyFeatures: {
         tr: [
-          "Harita üzerinden interaktif rota planlama, dinamik durak sıralaması ve rota optimizasyonu",
-          "Kapsamlı araç filosu, sürücü yönetimi ve sevkiyat durum takibi",
-          "SAP ve Panorama sistemleriyle çift yönlü veri entegrasyonu",
-          "Dağıtım süreçlerinin uçtan uca yönetimi, rota sapmaları ve teslimat süreleri için operasyonel raporlama",
+          "Harita üzerinden rota planlama, durak sıralama ve rota optimizasyonu",
+          "Araç, sürücü ve sevkiyat durumu takibi",
+          "SAP ve Panorama ile çift yönlü veri entegrasyonu",
+          "Rota sapmaları ve teslimat süreleri için operasyon raporları",
         ],
         en: [
-          "Interactive map-based route planning, dynamic stop ordering, and route optimization",
-          "Fleet management, driver assignment, and shipment status tracking",
-          "Bidirectional data integration with SAP and Panorama systems",
-          "End-to-end distribution management with operational reporting on route deviations and delivery times",
+          "Route planning on the map, stop ordering and route optimization",
+          "Vehicle, driver and shipment status tracking",
+          "Two-way data integration with SAP and Panorama",
+          "Operational reports on route deviations and delivery times",
         ],
       },
       metrics: [
-        { label: { tr: "Optimizasyon", en: "Route Engine" }, value: { tr: "Dinamik Rota", en: "Dynamic Routing" } },
-        { label: { tr: "Entegrasyon", en: "ERP Connect" }, value: "SAP & Panorama" },
+        { label: { tr: "Optimizasyon", en: "Optimization" }, value: { tr: "Dinamik rota", en: "Dynamic routing" } },
+        { label: { tr: "Entegrasyon", en: "Integrations" }, value: { tr: "SAP ve Panorama", en: "SAP and Panorama" } },
         { label: { tr: "Veritabanı", en: "Database" }, value: "PostgreSQL" },
       ],
     },
   },
-  // Internal app: no screenshot or links on purpose; its row shows an "internal app" panel instead.
+  // Internal app: no screenshot or links on purpose; its mat carries a short note instead.
   // Kept light on what the app does: the point is that Kağan builds internal company apps.
   // Claims only his part (approval back end, some portal screens), checked against git history.
   {
     id: "duzey-iskonto-talep",
     title: {
-      tr: "İskonto Talep: Kurum İçi Onay Portalı",
-      en: "İskonto Talep: Internal Approval Portal",
+      tr: "İskonto Talep, kurum içi onay portalı",
+      en: "İskonto Talep, an internal approval portal",
     },
     year: "2025",
     internal: true,
     category: {
-      tr: "Kurum İçi Uygulama / Full Stack",
-      en: "Internal App / Full Stack",
+      tr: "Kurum içi uygulama",
+      en: "Internal app",
     },
     role: {
       tr: "Yazılım Geliştirici @ Düzey",
@@ -217,7 +204,7 @@ export const projectsData: ProjectItem[] = [
       en: "An internal app used by Düzey staff: sales teams send discount and special price requests for approval through it. It runs on a Next.js 16 front end and a .NET 9 / nopCommerce back end; I built most of the approval back end and some of the portal's screens.",
     },
     technologies: [".NET 9", "C#", "Next.js 16", "TypeScript", "nopCommerce", "Panorama"],
-    accentColor: "#8b5cf6",
+    mat: "oklch(0.42 0.075 305)",
     caseStudy: {
       overview: {
         tr: "Düzey'in satış ekipleri, bölge müdürleri ve finans onaycıları için geliştirilen kurum içi iskonto ve özel fiyat onay portalı.",
@@ -246,28 +233,28 @@ export const projectsData: ProjectItem[] = [
         ],
       },
       metrics: [
-        { label: { tr: "Kullanım", en: "Used by" }, value: { tr: "Kurum İçi", en: "Internal" } },
-        { label: { tr: "Arka Uç", en: "Back End" }, value: ".NET 9" },
-        { label: { tr: "Ön Yüz", en: "Front End" }, value: "Next.js 16" },
+        { label: { tr: "Kullanan", en: "Used by" }, value: { tr: "Düzey çalışanları", en: "Düzey staff" } },
+        { label: { tr: "Arka uç", en: "Back end" }, value: ".NET 9" },
+        { label: { tr: "Ön yüz", en: "Front end" }, value: "Next.js 16" },
       ],
     },
   },
   // Own products render in this order (cards, filters, case-study paging): SquadVoice stays ahead of Rota.
   {
     id: "squadvoice",
-    title: "SquadVoice: P2P Voice & Game Streaming Hub",
+    title: "SquadVoice",
     year: "2026",
     category: {
-      tr: "Gerçek Zamanlı İletişim / Çoklu Platform",
-      en: "Real-Time Communication / Cross-Platform",
+      tr: "Gerçek zamanlı iletişim",
+      en: "Real-time communication",
     },
     role: {
       tr: "Kişisel proje",
       en: "Personal project",
     },
     tagline: {
-      tr: "Arkadaş grupları için sunucusuz, P2P WebRTC tabanlı sesli sohbet, 1080p60 oyun yayını ve yazılı sohbet",
-      en: "Serverless P2P WebRTC voice chat, 1080p60 game streaming and text chat for friend groups",
+      tr: "Arkadaş grupları için sesli sohbet ve 1080p60 oyun yayını. Medya sunucusu yok; ses ve görüntü doğrudan kişiler arasında akıyor.",
+      en: "Voice chat and 1080p60 game streaming for friend groups. There is no media server; audio and video flow directly between people.",
     },
     description: {
       tr: "Discord benzeri ama tamamen kendine ait, oda başına 10 kişilik bir iletişim uygulaması geliştirdim. Ses ve görüntü bir sunucudan geçmeden P2P WebRTC ile akıyor; yapay zekâ destekli gürültü engelleme, 1080p60 ekran yayını, soundboard ve DM'ler tek bir React kod tabanıyla Web, Windows, macOS, Android ve iOS'ta çalışıyor.",
@@ -287,8 +274,7 @@ export const projectsData: ProjectItem[] = [
     ],
     liveUrl: "https://squadvoice-kaandnz.web.app/",
     githubUrl: "https://github.com/Kaandnz/SquadVoice",
-    accentColor: "#6366f1",
-    image: "/images/projects/squadvoice.webp",
+    mat: "oklch(0.46 0.14 328)",
     caseStudy: {
       overview: {
         tr: "Küçük arkadaş gruplarının oyun oynarken veya takılırken kullanacağı; davetle girilen, sıfır maliyetli ve tamamen kendi kontrolündeki sesli/görüntülü iletişim platformu. Firebase'i yalnızca oturum açma, sohbet ve WebRTC sinyalleşmesi için kullanıyorum; medya hiçbir sunucuya uğramıyor.",
@@ -317,31 +303,28 @@ export const projectsData: ProjectItem[] = [
         ],
       },
       metrics: [
-        { label: { tr: "Medya Mimarisi", en: "Media Topology" }, value: "P2P WebRTC" },
-        { label: { tr: "Yayın Kalitesi", en: "Stream Quality" }, value: "1080p60" },
-        { label: { tr: "Platform", en: "Platforms" }, value: { tr: "5 Platform", en: "5 Platforms" } },
-        { label: { tr: "Altyapı Maliyeti", en: "Infra Cost" }, value: { tr: "0 ₺", en: "$0" } },
+        { label: { tr: "Bağlantı", en: "Connection" }, value: "P2P WebRTC" },
+        { label: { tr: "Yayın kalitesi", en: "Stream quality" }, value: "1080p60" },
+        { label: { tr: "Platform", en: "Platforms" }, value: { tr: "Web, Windows, macOS, Android, iOS", en: "Web, Windows, macOS, Android, iOS" } },
+        { label: { tr: "Altyapı maliyeti", en: "Hosting cost" }, value: { tr: "0 ₺", en: "$0" } },
       ],
     },
   },
   {
     id: "dailyrota",
-    title: {
-      tr: "Rota · DailyTracker: Kişisel Yaşam & Finans Yönetim Merkezi",
-      en: "Rota · DailyTracker: Personal Life & Finance Hub",
-    },
+    title: "Rota · DailyTracker",
     year: "2026",
     category: {
-      tr: "Mobil Web / Kişisel Yaşam & Finans",
-      en: "Mobile Web / Personal Life & Finance Hub",
+      tr: "Mobil web, yaşam ve finans",
+      en: "Mobile web, life and finance",
     },
     role: {
       tr: "Kişisel proje",
       en: "Personal project",
     },
     tagline: {
-      tr: "Türkçe Sesli & Yazılı Asistanlı, Çoklu Yapay Zeka Fallback Zincirli ve Bulut Kasalı Yaşam Yönetim Merkezi",
-      en: "Voice & NLP-Powered Mobile-First Personal Life Hub with Multi-Model AI Fallback & Cloud Secret Vault",
+      tr: "Bütçe, görev, alışveriş ve araç bakımını tek ekranda toplayan kişisel asistan. Türkçe yazılı ve sesli komutla çalışıyor.",
+      en: "A personal assistant that keeps budget, tasks, groceries and car maintenance on one screen. It takes typed and spoken commands in Turkish.",
     },
     description: {
       tr: "Finans, bütçe, günlük görevler, alışveriş, ev stokları, hedefler ve araç bakımını tek ekranda toplayan, hibrit yapay zekâ (Gemini, Groq, Ollama) destekli bir kişisel yönetim merkezi geliştirdim. Türkçe sesli ve yazılı serbest komutları işlem önizlemesi ve atomik onayla hayata geçiriyor.",
@@ -360,57 +343,56 @@ export const projectsData: ProjectItem[] = [
     ],
     liveUrl: "https://dailyrota.web.app",
     githubUrl: "https://github.com/Kaandnz/DailyRota",
-    accentColor: "#f97316",
-    image: "/images/projects/dailyrota.webp",
+    mat: "oklch(0.54 0.135 45)",
     caseStudy: {
       overview: {
-        tr: "Kullanıcıların farklı uygulamalara dağılan bütçe, görev, alışveriş ve takvim verilerini tek merkezde birleştiren; 'Marketten süt ve deterjan aldım 350 TL tuttu' veya bileşik finansal durum gibi serbest komutları işlem önizlemesi ve atomik onay ile anında sisteme işleyen, tam veri bağımsızlığı sunan hepsi-bir-arada kişisel yaşam yönetim merkezi.",
-        en: "A single personal hub that replaces separate finance, task, grocery, and calendar apps. It turns free-form voice and text commands into previewed, atomically confirmed actions, and your data stays yours with full JSON backup and calendar export.",
+        tr: "Bütçe, görev, alışveriş ve takvim ayrı ayrı uygulamalarda duruyordu; hepsini tek yerde topladım. \"Marketten süt ve deterjan aldım 350 TL tuttu\" yazmak yetiyor: uygulama ne yapacağını önce gösteriyor, onaylayınca kaydediyor. Veriler tam JSON yedeği olarak dışarı alınabiliyor.",
+        en: "Budget, tasks, groceries and calendar used to live in separate apps, so I put them in one place. You can write \"bought milk and detergent, 350 TL\" and the app first shows what it is about to do, then saves it once you confirm. All data can be exported as a full JSON backup.",
       },
       challenge: {
-        tr: "Kullanıcıyı tek bir yapay zeka sağlayıcısına veya sürekli internete bağımlı kılmadan Türkçe serbest niyetleri sıfır maliyetle yerel kurallarla çözmek; karmaşık sorgularda ise Gemini 3.5 Flash, Groq ve yerel Ollama/Whisper modelleri arasında 429 kota hatasına karşı kesintisiz fallback ve Google Cloud Secret Manager ile istemci tarafında sızdırılamaz API anahtarı güvenliği sağlamak.",
-        en: "Resolving free-form Turkish intents with zero-cost local rules, without tying the user to a single AI provider or a constant connection; for complex queries, falling back between Gemini 3.5 Flash, Groq and local Ollama/Whisper models when a 429 quota error hits, and keeping API keys off the client with Google Cloud Secret Manager.",
+        tr: "Türkçe serbest cümleleri tek bir yapay zekâ sağlayıcısına ya da sürekli internete bağlı kalmadan anlamak. Basit komutlar cihazda, kurallarla çözülmeli; karmaşık olanlarda bir model kota hatası (429) verince diğeri devralmalı ve API anahtarları istemciye hiç inmemeliydi.",
+        en: "Understanding free-form Turkish without depending on one AI provider or a constant connection. Simple commands had to be resolved on the device with rules; for complex ones, another model had to take over when one hit its quota (429), and API keys could never reach the client.",
       },
       solution: {
-        tr: "İstemci tarafında Rota Komut Motoru'nu (çevrimdışı NLP) geliştirdim; bulutta Firebase Secret Manager ve Cloud Functions destekli çoklu model fallback zincirini (Gemini 3.5 Flash, Groq, OpenRouter) kurdum. İşlemler için önizleme/atomik onay mekanizmasını, 100 adımlık anında geri alma (undo) altyapısını ve Firebase App Check güvenliğini ekledim; hepsini 114 otomatik test kapsıyor.",
-        en: "I built the client-side Rota Command Engine (offline NLP) plus a cloud multi-model fallback chain (Gemini 3.5 Flash, Groq, OpenRouter) on Firebase Secret Manager and Cloud Functions, then added action previews with atomic confirmation, 100-step undo and Firebase App Check, all covered by 114 automated tests.",
+        tr: "Çevrimdışı çalışan bir komut motoru yazdım. Onun çözemediği cümleler Cloud Functions üzerinden Gemini 3.5 Flash, Groq ve OpenRouter'a sırayla gidiyor; anahtarlar Secret Manager'da duruyor. Her işlem önizlemeyle geliyor, tek seferde onaylanıyor ve 100 adıma kadar geri alınabiliyor. Hepsini 114 otomatik test kapsıyor.",
+        en: "I wrote a command engine that works offline. Sentences it can't resolve go through Cloud Functions to Gemini 3.5 Flash, Groq and OpenRouter in turn, with the keys kept in Secret Manager. Every action comes with a preview, is confirmed in one go and can be undone up to 100 steps back. 114 automated tests cover all of it.",
       },
       keyFeatures: {
         tr: [
-          "Rota Komut Motoru & Hibrit AI: Çevrimdışı Türkçe kural motoru, Gemini 3.5 Flash ve çoklu model (Groq, DeepSeek, Ollama) akıllı fallback mimarisi",
-          "İşlem Önizleme & Atomik Onay: Bileşik harcama, stok ve takvim komutlarını tek seferde ayrıştırıp önizleyen ve 100 adımlık geri alma (Undo) sunan güvenli işlem akışı",
-          "Hepsi-Bir-Arada Hayat Dashboard'u: Finans & bütçe durumu, yaklaşan faturalar, kiler/market ihtiyaçları, alışkanlıklar ve araç bakım telemetrisi",
-          "Kişisel Veri Bağımsızlığı & Bulut Kasası: Firebase Secret Manager ile API kasası, App Check (reCAPTCHA Enterprise), tam JSON yedekleme ve ICS takvim senkronizasyonu",
+          "Çevrimdışı Türkçe kural motoru; gerektiğinde Gemini, Groq, DeepSeek ve yerel Ollama modelleri",
+          "Harcama, stok ve takvimi tek cümlede ayrıştıran komutlar, işlem önizlemesi ve 100 adım geri alma",
+          "Bütçe durumu, yaklaşan faturalar, kiler ve market listesi, alışkanlıklar, araç bakımı",
+          "Firebase App Check (reCAPTCHA Enterprise), tam JSON yedekleme ve ICS takvim senkronizasyonu",
         ],
         en: [
-          "Rota Engine & Hybrid AI: Zero-cost offline Turkish NLP, Gemini 3.5 Flash, and multi-model fallback (Groq, DeepSeek, Ollama) with smart retry",
-          "Action Preview & Atomic Undo: Pre-flight validation for complex multi-intent commands, atomic execution, and 100-level instant rollback",
-          "Unified Life Dashboard: budget status, upcoming bills, pantry inventory, habit tracking, and vehicle maintenance in one view",
-          "Your Data Stays Yours & Cloud Vault: API protection via Google Cloud Secret Manager, Firebase App Check, full JSON backup/restore, and ICS calendar sync",
+          "Offline Turkish rule engine, with Gemini, Groq, DeepSeek and local Ollama models when needed",
+          "Commands that split spending, stock and calendar out of one sentence, with action previews and 100-step undo",
+          "Budget status, upcoming bills, pantry and grocery list, habits and car maintenance",
+          "Firebase App Check (reCAPTCHA Enterprise), full JSON backup and ICS calendar sync",
         ],
       },
       metrics: [
-        { label: { tr: "Model Mimarisi", en: "AI Architecture" }, value: { tr: "Hibrit / 5+ LLM", en: "Hybrid / 5+ LLMs" } },
-        { label: { tr: "Geri Alma / Güvenlik", en: "Rollback & Safety" }, value: { tr: "100 İşlem (Undo)", en: "100-Step Undo" } },
-        { label: { tr: "Otomasyon Testi", en: "Automated Tests" }, value: "114/114" },
+        { label: { tr: "Yapay zekâ", en: "AI" }, value: { tr: "Yerel kurallar ve 5+ model", en: "Local rules and 5+ models" } },
+        { label: { tr: "Geri alma", en: "Undo" }, value: { tr: "100 adım", en: "100 steps" } },
+        { label: { tr: "Otomatik test", en: "Automated tests" }, value: "114" },
       ],
     },
   },
   {
     id: "sql-game",
-    title: "SQL Quest: Data Detective",
+    title: "SQL Quest",
     year: "2025",
     category: {
-      tr: "İnteraktif Web / Eğitici Oyun",
-      en: "Interactive Web / EdTech Game",
+      tr: "Web, eğitici oyun",
+      en: "Web, learning game",
     },
     role: {
       tr: "Kişisel proje",
       en: "Personal project",
     },
     tagline: {
-      tr: "İnteraktif Adli Bilişim & Oyunlaştırılmış SQL Eğitim Platformu",
-      en: "Interactive Gamified SQL & Forensic Database Learning Platform",
+      tr: "SQL'i kurgusal adli vakalar üzerinden öğreten bir oyun. Sorgular sunucuya gitmeden, tarayıcının içinde çalışıyor.",
+      en: "A game that teaches SQL through fictional forensic cases. Queries run inside the browser and never go to a server.",
     },
     description: {
       tr: "SQL'i gerçekçi kurumsal vaka dosyaları ve adli soruşturmalar üzerinden öğreten, tarayıcıda WebAssembly (WASM) ile çalışan interaktif bir oyun geliştirdim: oyuncu SELECT'ten Window Functions ve Recursive CTE'lere kadar sorgular yazarak ilerliyor.",
@@ -419,12 +401,11 @@ export const projectsData: ProjectItem[] = [
     technologies: ["React", "TypeScript", "SQL (WASM)", "Tailwind CSS", "Firebase", "Web Audio API"],
     liveUrl: "https://learn-sql-game.web.app/",
     githubUrl: "https://github.com/Kaandnz/SQL-Game",
-    accentColor: "#f59e0b",
-    image: "/images/projects/sql-game.webp",
+    mat: "oklch(0.5 0.09 76)",
     caseStudy: {
       overview: {
-        tr: "SQL'i adli vaka senaryoları üzerinden pratik ederek öğreten, yazılımcılar ve veri analistleri için bir tarayıcı oyunu.",
-        en: "A browser game for developers and analysts that teaches SQL through practice on forensic case files, built around realistic fictional cyber crime and financial auditing scenarios.",
+        tr: "SQL'i vaka çözerek öğreten bir tarayıcı oyunu. Yazılımcılar ve veri analistleri, siber suç ve mali denetim dosyalarında SELECT'ten Window Functions ve Recursive CTE'lere kadar sorgu yazarak ilerliyor. Vakalar kurgusal.",
+        en: "A browser game that teaches SQL by solving cases. Developers and data analysts work through cyber crime and financial audit files, writing queries that go from SELECT to window functions and recursive CTEs. The cases are fictional.",
       },
       challenge: {
         tr: "Herhangi bir backend sunucusuna bağımlı olmadan SQL sorgu motorunu tarayıcı içinde (WASM) güvenli biçimde çalıştırmak ve arayüzü akıcı tutmak.",
@@ -436,40 +417,40 @@ export const projectsData: ProjectItem[] = [
       },
       keyFeatures: {
         tr: [
-          "WASM tabanlı sıfır sunucu maliyetli yerel sorgu çalıştırma",
-          "Adli vaka dosyaları: Kara para aklama, sahte siparişler, vergi kaçırma",
-          "Kapsamlı beceri ağacı (Skill Tree) ve seviye ilerleme sistemi",
-          "Özel retro terminal arayüzü ve interaktif ses efektleri",
+          "Sorgular WebAssembly üzerinde, sunucu olmadan çalışıyor",
+          "Kara para aklama, sahte sipariş ve vergi kaçırma gibi vaka dosyaları",
+          "Beceri ağacı ve seviye ilerlemesi",
+          "Retro terminal arayüzü ve ses efektleri",
         ],
         en: [
-          "Local WASM query execution with no server cost",
-          "Forensic case files: money laundering, fake orders, tax evasion",
-          "Skill tree and level progression system",
-          "Custom retro terminal UI with interactive sound effects",
+          "Queries run on WebAssembly, with no server",
+          "Case files such as money laundering, fake orders and tax evasion",
+          "Skill tree and level progression",
+          "Retro terminal interface with sound effects",
         ],
       },
       metrics: [
-        { label: { tr: "Sorgu Motoru", en: "Query Engine" }, value: { tr: "SQLite (WASM) · Web Worker", en: "SQLite (WASM) · Web Worker" } },
-        { label: { tr: "Adli Vaka Dosyaları", en: "Forensic Cases" }, value: { tr: "30+ Vaka", en: "30+ Cases" } },
-        { label: { tr: "Mimari", en: "Architecture" }, value: { tr: "Tarayıcıda, Sunucusuz", en: "In-Browser, No Backend" } },
+        { label: { tr: "Sorgu motoru", en: "Query engine" }, value: { tr: "SQLite (WASM), Web Worker", en: "SQLite (WASM), Web Worker" } },
+        { label: { tr: "Vaka dosyası", en: "Case files" }, value: "30+" },
+        { label: { tr: "Mimari", en: "Architecture" }, value: { tr: "Tarayıcıda, sunucusuz", en: "In the browser, no back end" } },
       ],
     },
   },
   {
     id: "elementa",
-    title: "Elementa: Periodic Laboratory",
+    title: "Elementa",
     year: "2025",
     category: {
-      tr: "İnteraktif Web / Bilimsel Laboratuvar",
-      en: "Interactive Web / Scientific Lab",
+      tr: "Web, bilim",
+      en: "Web, science",
     },
     role: {
       tr: "Kişisel proje",
       en: "Personal project",
     },
     tagline: {
-      tr: "118 Element İçin Kuantum Orbitalleri, Termodinamik Faz Simülasyonu ve Isı Haritası",
-      en: "Quantum Orbitals, Thermodynamic Phase Simulation & Heatmaps for All 118 Elements",
+      tr: "Etkileşimli periyodik tablo: 118 elementin elektron dizilimi, sıcaklığa göre faz değişimi ve yan yana karşılaştırması.",
+      en: "An interactive periodic table: electron configurations, phase changes by temperature and side-by-side comparison for all 118 elements.",
     },
     description: {
       tr: "118 IUPAC kimyasal elementinin tamamını kuantum elektron dizilimleri, 0 K – 6000 K termodinamik faz simülasyonları, periyodik eğilim ısı haritaları ve çoklu element karşılaştırma matrisiyle sunan etkileşimli bir periyodik tablo geliştirdim.",
@@ -478,58 +459,57 @@ export const projectsData: ProjectItem[] = [
     technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Firebase", "Web Audio API"],
     liveUrl: "https://periodictableviewer.web.app",
     githubUrl: "https://github.com/Kaandnz/PeriodicTable",
-    accentColor: "#06b6d4",
-    image: "/images/projects/elementa.webp",
+    mat: "oklch(0.45 0.09 245)",
     caseStudy: {
       overview: {
-        tr: "Statik periyodik tabloyu modern reaktif web mimarisiyle etkileşimli bir dijital laboratuvara çevirdim: araştırmacılar, kimyagerler ve öğrenciler 118 elementin mikroskobik kuantum özelliklerinden makroskopik termodinamik faz dönüşümlerine kadar tüm verilerini anlık simülasyonlarla inceleyebiliyor.",
-        en: "I turned a static periodic table into an interactive digital lab where students and researchers can explore every element's data, from quantum electron shells to thermodynamic phase changes, through live simulations.",
+        tr: "Duvardaki periyodik tablonun kurcalanabilen hali. Elementlerin elektron dizilimini inceleyebiliyor, sıcaklığı değiştirip hangilerinin eridiğini ya da buharlaştığını görebiliyorsunuz.",
+        en: "The periodic table on the classroom wall, except you can play with it. Look into each element's electron configuration, or change the temperature and see which ones melt or boil.",
       },
       challenge: {
-        tr: "118 elemente ait 18+ fiziksel/kimyasal parametreyi, 0 K'den 6000 K'ye kadar sürekli sıcaklık değişiminde katı/sıvı/gaz faz dönüşümlerini ve Hund kuralına uygun kuantum orbital spin dağılımlarını istemci tarafında akıcı biçimde hesaplayıp görselleştirmek.",
-        en: "Calculating and visualizing 18+ physical and chemical parameters for 118 elements, solid/liquid/gas phase changes across a continuous 0 K – 6000 K range, and Hund's-rule orbital spin distributions smoothly on the client side.",
+        tr: "118 elementin 18'den fazla fiziksel ve kimyasal değerini, 0 K ile 6000 K arasındaki faz geçişlerini ve Hund kuralına uyan orbital dizilimlerini tarayıcıda, takılmadan hesaplayıp çizmek.",
+        en: "Calculating and drawing 18+ physical and chemical values for 118 elements, phase changes between 0 K and 6000 K, and orbital layouts that follow Hund's rule, all in the browser without stutter.",
       },
       solution: {
-        tr: "Next.js 15 ve React 19 ile reaktif bir durum mimarisi kurguladım. Kuantum elektron dizilimi ve termodinamik faz motorunu saf TypeScript algoritmalarıyla yazdım; uygulamayı ısı haritası filtreleri ve karşılaştırma matrisleriyle birlikte statik site olarak Firebase Hosting'de yayınladım.",
-        en: "I built a reactive state architecture with Next.js 15 and React 19 and wrote the electron configuration and thermodynamic phase engines in plain TypeScript. The app, with its heatmap filters and comparison matrices, ships as a static site on Firebase Hosting.",
+        tr: "Elektron dizilimi ve faz hesaplarını saf TypeScript ile yazdım; arayüz Next.js 15 ve React 19. Isı haritası filtreleri ve karşılaştırma tablosuyla birlikte statik site olarak Firebase Hosting'de yayında.",
+        en: "I wrote the electron configuration and phase calculations in plain TypeScript, with a Next.js 15 and React 19 interface. It ships as a static site on Firebase Hosting, along with the heatmap filters and the comparison table.",
       },
       keyFeatures: {
         tr: [
-          "118 IUPAC elementi, 10 kimyasal kategori ve s/p/d/f kuantum blok ayrımı",
-          "0 K – 6000 K gerçek zamanlı termodinamik faz dönüşüm simülasyonu ve telemetri sayaçları",
-          "Pauling elektronegatifliği, iyonlaşma enerjisi ve atomik yarıçap için periyodik trend ısı haritası",
-          "4 elemente kadar diferansiyel kuantum ve fiziksel özellik karşılaştırma matrisi",
+          "118 element, 10 kimyasal kategori ve s/p/d/f blok ayrımı",
+          "0 K – 6000 K arasında anlık katı, sıvı ve gaz dönüşümü",
+          "Elektronegatiflik, iyonlaşma enerjisi ve atom yarıçapı için ısı haritası",
+          "En fazla 4 elementi yan yana karşılaştırma",
         ],
         en: [
-          "Complete 118 IUPAC elements with 10 chemical categories and s/p/d/f quantum block separation",
-          "Real-time thermodynamic phase simulation (0 K – 6000 K) with dynamic phase percentage telemetry",
-          "Empirical periodic trends heatmap for electronegativity, ionization energy, and atomic radius",
-          "Side-by-side differential quantum and thermodynamic comparison matrix for up to 4 elements",
+          "118 elements, 10 chemical categories and s/p/d/f block separation",
+          "Live solid, liquid and gas changes between 0 K and 6000 K",
+          "Heatmaps for electronegativity, ionization energy and atomic radius",
+          "Side-by-side comparison of up to 4 elements",
         ],
       },
       metrics: [
-        { label: { tr: "Element Sayısı", en: "IUPAC Elements" }, value: "118" },
-        { label: { tr: "Faz Simülasyonu", en: "Phase Range" }, value: "0K - 6000K" },
-        { label: { tr: "Karşılaştırma", en: "Comparison" }, value: { tr: "4 Elemente Kadar", en: "Up to 4 Elements" } },
-        { label: { tr: "Mimari", en: "Architecture" }, value: { tr: "Statik · Firebase Hosting", en: "Static · Firebase Hosting" } },
+        { label: { tr: "Element", en: "Elements" }, value: "118" },
+        { label: { tr: "Faz simülasyonu", en: "Phase simulation" }, value: "0 K – 6000 K" },
+        { label: { tr: "Karşılaştırma", en: "Comparison" }, value: { tr: "4 elemente kadar", en: "Up to 4 elements" } },
+        { label: { tr: "Mimari", en: "Architecture" }, value: { tr: "Statik site, Firebase Hosting", en: "Static site, Firebase Hosting" } },
       ],
     },
   },
   {
     id: "dnz-market",
-    title: "DNZ Market: Barcode Pricing & Stock PWA",
+    title: "DNZ Market",
     year: "2026",
     category: {
-      tr: "Mobil PWA / Perakende",
-      en: "Mobile PWA / Retail",
+      tr: "Mobil PWA, perakende",
+      en: "Mobile PWA, retail",
     },
     role: {
       tr: "Kişisel proje",
       en: "Personal project",
     },
     tagline: {
-      tr: "Telefon kamerasıyla barkod okutup anında fiyat gösteren, fiyat değiştiren ve satış yapan, çevrimdışı çalışan bakkal uygulaması",
-      en: "An offline-first grocery PWA that scans barcodes with the phone camera to check, change and sell at the right price",
+      tr: "Mahalle bakkalı için barkodlu fiyat ve satış uygulaması. Telefon kamerasıyla okutuyor, internet kesilince de çalışıyor.",
+      en: "A barcode pricing and sales app for a neighbourhood grocery. It scans with the phone camera and keeps working when the internet drops.",
     },
     description: {
       tr: "Mahalle bakkalı için geliştirdiğim barkodlu fiyat takip uygulaması (PWA). Telefonla barkod okutulunca fiyat anında görünüyor; aynı ekrandan fiyat değiştirme, mal kabul, satış sepeti, stok sayımı, toplu zam ve raf etiketi basımı yapılıyor. Kayıtlı olmayan ürünlerin adı otomatik bulunuyor ve uygulama internet kesildiğinde de çalışıyor.",
@@ -549,8 +529,7 @@ export const projectsData: ProjectItem[] = [
     ],
     liveUrl: "https://dnzbarcode.web.app",
     githubUrl: "https://github.com/Kaandnz/DNZ-Market",
-    accentColor: "#10b981",
-    image: "/images/projects/dnz-market.webp",
+    mat: "oklch(0.5 0.1 152)",
     caseStudy: {
       overview: {
         tr: "Kâğıt fiyat listeleri ve ezberle yürüyen bir bakkalın fiyat, stok ve satış işlerini ek donanım gerektirmeden, yalnızca telefon kamerasıyla yönetilebilir hale getiren çok kullanıcılı market uygulaması.",
@@ -579,27 +558,27 @@ export const projectsData: ProjectItem[] = [
         ],
       },
       metrics: [
-        { label: { tr: "Barkod Motoru", en: "Scanner" }, value: { tr: "Yerel + ZXing WASM", en: "Native + ZXing WASM" } },
-        { label: { tr: "Bağlantı", en: "Connectivity" }, value: { tr: "Çevrimdışı Öncelikli", en: "Offline-First" } },
-        { label: { tr: "Para Hassasiyeti", en: "Money Precision" }, value: { tr: "Kuruş (Tam Sayı)", en: "Integer Kuruş" } },
+        { label: { tr: "Barkod okuma", en: "Scanner" }, value: { tr: "Yerel ve ZXing WASM", en: "Native and ZXing WASM" } },
+        { label: { tr: "Bağlantı", en: "Connectivity" }, value: { tr: "Çevrimdışı çalışıyor", en: "Works offline" } },
+        { label: { tr: "Para birimi", en: "Money" }, value: { tr: "Kuruş, tam sayı", en: "Kuruş, stored as integers" } },
       ],
     },
   },
   {
     id: "koi-theme",
-    title: "WP Hub: Live Wallpaper Worlds for macOS",
+    title: "WP Hub",
     year: "2026",
     category: {
-      tr: "macOS Uygulaması / WebGL",
-      en: "macOS App / WebGL",
+      tr: "macOS uygulaması",
+      en: "macOS app",
     },
     role: {
       tr: "Kişisel proje",
       en: "Personal project",
     },
     tagline: {
-      tr: "Mac masaüstünü dört ayrı dünyayla canlandıran duvar kâğıdı: koi göleti, ortaçağ kuşatması, balıkçı limanı ve minyatür demiryolu",
-      en: "A live wallpaper that brings your Mac desktop to life with four worlds: a koi pond, a medieval siege, a fishing harbor and a model railway",
+      tr: "Mac masaüstü için canlı duvar kâğıdı: koi göleti, ortaçağ kuşatması, balıkçı limanı ve minyatür demiryolu.",
+      en: "Live wallpaper for the Mac desktop: a koi pond, a medieval siege, a fishing harbor and a model railway.",
     },
     description: {
       tr: "Swift ve WKWebView üzerinde, her biri tek geçişli WebGL ile çizilen dört canlı dünya yazdım. Açılıştaki Hub'dan seçilen dünya masaüstünde çalışıyor, diğerleri hiç yüklenmiyor. Tamamen çevrimdışı: hesap, reklam, ağ isteği veya telemetri yok.",
@@ -607,8 +586,7 @@ export const projectsData: ProjectItem[] = [
     },
     technologies: ["Swift", "AppKit", "SwiftUI", "WKWebView", "WebGL", "JavaScript", "Node.js Tests"],
     githubUrl: "https://github.com/Kaandnz/Koi-Theme-Mac",
-    accentColor: "#14b8a6",
-    image: "/images/projects/koi-theme.webp",
+    mat: "oklch(0.43 0.07 195)",
     caseStudy: {
       overview: {
         tr: "Masaüstü duvar kâğıdını yaşayan bir sahneye çeviren macOS uygulaması. İlk sürümü tek bir koi göleti olan Koi Theme'di; aynı altyapının üzerine bir ortaçağ kuşatması, bir balıkçı limanı ve bir minyatür demiryolu ekleyerek onu WP Hub'a dönüştürdüm. Her dünya tıklamalara tepki veriyor, ışığı gün saatine ya da macOS görünümüne göre değişebiliyor.",
@@ -642,27 +620,27 @@ export const projectsData: ProjectItem[] = [
       },
       metrics: [
         { label: { tr: "Dünya", en: "Worlds" }, value: "4" },
-        { label: { tr: "Render", en: "Rendering" }, value: { tr: "Tek Geçiş WebGL", en: "Single-Pass WebGL" } },
-        { label: { tr: "Koi GPU Payı (1 Ekran)", en: "Koi GPU Share (1 Display)" }, value: { tr: "≈ %6", en: "≈ 6%" } },
-        { label: { tr: "Gizlilik", en: "Privacy" }, value: { tr: "%100 Çevrimdışı", en: "100% Offline" } },
+        { label: { tr: "Çizim", en: "Rendering" }, value: { tr: "Tek geçişli WebGL", en: "Single-pass WebGL" } },
+        { label: { tr: "Koi göleti GPU payı, tek ekran", en: "Koi pond GPU share, one display" }, value: { tr: "≈ %6", en: "≈ 6%" } },
+        { label: { tr: "Ağ isteği", en: "Network requests" }, value: { tr: "Yok", en: "None" } },
       ],
     },
   },
   {
     id: "nodoomscroll",
-    title: "NoDoomScroll: Anti-Doomscroll Guard for Android",
+    title: "NoDoomScroll",
     year: "2026",
     category: {
-      tr: "Android Uygulaması / Dijital Sağlık",
-      en: "Android App / Digital Wellbeing",
+      tr: "Android uygulaması",
+      en: "Android app",
     },
     role: {
       tr: "Kişisel proje",
       en: "Personal project",
     },
     tagline: {
-      tr: "YouTube Shorts, Instagram Reels, TikTok, Facebook Reels ve X Shorts akışlarını algılayıp sonsuz kaydırma döngüsünü kesen native Android uygulaması",
-      en: "A native Android app that detects YouTube Shorts, Instagram Reels, TikTok, Facebook Reels and X Shorts feeds and breaks the infinite-scroll loop",
+      tr: "Shorts, Reels ya da TikTok akışı açıldığı anda sizi geri çeviren Android uygulaması. Normal videolara ve mesajlara dokunmuyor.",
+      en: "An Android app that turns you back the moment a Shorts, Reels or TikTok feed opens. Regular videos and messages stay untouched.",
     },
     description: {
       tr: "Kotlin ve Jetpack Compose ile yazdığım hafif bir anti-doomscroll uygulaması: sosyal medyayı tamamen yasaklamak yerine yalnızca kısa video akışına girildiği anda geri ya da ana ekrana yönlendirerek sürtünme yaratıyor. Normal videolar, ana akışlar ve DM'ler açık kalıyor; ağ izni yok, veri toplamıyor.",
@@ -679,8 +657,7 @@ export const projectsData: ProjectItem[] = [
       "Firebase App Distribution",
     ],
     githubUrl: "https://github.com/Kaandnz/NoDoomScroll",
-    accentColor: "#0ea5e9",
-    image: "/images/projects/nodoomscroll.webp",
+    mat: "oklch(0.5 0.09 232)",
     caseStudy: {
       overview: {
         tr: "Kısa video platformlarının farkında olmadan saatler tüketen sonsuz kaydırma akışlarına karşı, uygulamaların kendisini engellemeden yalnızca bağımlılık yaratan akışı hedefleyen bir dijital sağlık aracı.",
@@ -709,30 +686,27 @@ export const projectsData: ProjectItem[] = [
         ],
       },
       metrics: [
-        { label: { tr: "Kapsanan Platform", en: "Platforms Covered" }, value: "5" },
-        { label: { tr: "Döngü Koruması", en: "Loop Guard" }, value: "1200 ms Cooldown" },
-        { label: { tr: "Ağ İzni", en: "Network Access" }, value: { tr: "Yok", en: "None" } },
+        { label: { tr: "Kapsanan platform", en: "Platforms covered" }, value: "5" },
+        { label: { tr: "Döngü koruması", en: "Loop guard" }, value: { tr: "1200 ms bekleme", en: "1200 ms cooldown" } },
+        { label: { tr: "Ağ izni", en: "Network permission" }, value: { tr: "Yok", en: "None" } },
       ],
     },
   },
   {
     id: "gecis-notlari",
-    title: {
-      tr: "Geçiş Notları: Canlı Geçiş Script & Kontrol Listesi Uygulaması",
-      en: "Geçiş Notları: Production Release Scripts & Checklist App",
-    },
+    title: "Geçiş Notları",
     year: "2026",
     category: {
-      tr: "Masaüstü Uygulaması / Geliştirici Aracı",
-      en: "Desktop App / Developer Tool",
+      tr: "Masaüstü, geliştirici aracı",
+      en: "Desktop, developer tool",
     },
     role: {
       tr: "Kişisel proje",
       en: "Personal project",
     },
     tagline: {
-      tr: "Birden fazla repoda canlıya çıkacak SQL, Stored Procedure, SQL Job, CLI ve config adımlarını tek yerde toplayıp PRE → DEPLOY → POST sırasıyla kontrol listesine çeviren yerel masaüstü uygulaması",
-      en: "A local desktop app that gathers the SQL, stored procedure, SQL Agent job, CLI and config steps due for production across repos and turns them into a PRE → DEPLOY → POST checklist",
+      tr: "Canlıya çıkarken elle çalıştırılacak script ve ayarları birden fazla repodan toplayıp sıralı bir kontrol listesine çeviriyor.",
+      en: "Gathers the scripts and settings that have to be run by hand on release day, across repos, into one ordered checklist.",
     },
     description: {
       tr: "Birden fazla repoda aynı anda çalışırken canlı geçiş günü elle çalıştırılacak scriptler kaybolmasın diye .NET 10 ve React ile yazdığım masaüstü uygulaması. Notu kod yazarken saniyeler içinde düşüyorum; geçiş günü seçtiğim repoların bütün adımları aşama sırasıyla tek bir kontrol listesinde birleşiyor. Her şey cihazdaki tek bir SQLite dosyasında duruyor; Claude ve Gemini, yazdığım MCP sunucusu üzerinden scriptleri doğrudan uygulamaya kaydedebiliyor.",
@@ -751,8 +725,7 @@ export const projectsData: ProjectItem[] = [
       "MCP (Model Context Protocol)",
     ],
     githubUrl: "https://github.com/Kaandnz/DbDeploymentScriptTool",
-    accentColor: "#ea7a2f",
-    image: "/images/projects/gecis-notlari.webp",
+    mat: "oklch(0.48 0.11 40)",
     caseStudy: {
       overview: {
         tr: "Canlı geçiş anı için tasarladığım, genel amaçlı not uygulamalarının yerini alan kişisel bir araç: hangi repoda canlıya bekleyen ne var bir bakışta görünüyor, geçiş günü ise sakin, aşama sıralı bir kontrol listesi üzerinden ilerleniyor. Arayüz Türkçe; macOS ve Windows'ta çalışıyor.",
@@ -781,10 +754,10 @@ export const projectsData: ProjectItem[] = [
         ],
       },
       metrics: [
-        { label: { tr: "Mimari", en: "Architecture" }, value: { tr: ".NET 10 · Tek Süreç", en: ".NET 10 · Single Process" } },
+        { label: { tr: "Mimari", en: "Architecture" }, value: { tr: ".NET 10, tek süreç", en: ".NET 10, single process" } },
         { label: { tr: "Depolama", en: "Storage" }, value: { tr: "Yerel SQLite", en: "Local SQLite" } },
-        { label: { tr: "AI Entegrasyonu", en: "AI Integration" }, value: { tr: "MCP Sunucusu · 7 Araç", en: "MCP Server · 7 Tools" } },
-        { label: { tr: "Platform", en: "Platforms" }, value: "macOS · Windows" },
+        { label: { tr: "Yapay zekâ", en: "AI" }, value: { tr: "MCP sunucusu, 7 araç", en: "MCP server, 7 tools" } },
+        { label: { tr: "Platform", en: "Platforms" }, value: "macOS, Windows" },
       ],
     },
   },
@@ -793,16 +766,16 @@ export const projectsData: ProjectItem[] = [
     title: "SQL List Formatter",
     year: "2025",
     category: {
-      tr: "Geliştirici Aracı / Veritabanı",
-      en: "Developer Tool / Database",
+      tr: "macOS, geliştirici aracı",
+      en: "macOS, developer tool",
     },
     role: {
       tr: "Kişisel proje",
       en: "Personal project",
     },
     tagline: {
-      tr: "SQL Toplu Liste & IN-Cümlesi Dönüştürücü Araç",
-      en: "SQL Batch & IN-Clause Query Transformation Tool",
+      tr: "Excel'den ya da panodan gelen listeyi tek tıkla SQL IN (...) bloğuna çeviren küçük bir macOS aracı.",
+      en: "A small macOS tool that turns a list from Excel or the clipboard into a SQL IN (...) block in one click.",
     },
     description: {
       tr: "Ham pano verilerini, Excel sütunlarını ve log listelerini anında temiz, tek tırnaklı ve toplu SQL IN (...) bloklarına dönüştürmek için yazdığım pratik bir macOS masaüstü aracı.",
@@ -810,16 +783,15 @@ export const projectsData: ProjectItem[] = [
     },
     technologies: ["Python", "CustomTkinter", "Tkinter", "PyInstaller", "macOS (Apple Silicon)", "SQL", "unittest"],
     githubUrl: "https://github.com/Kaandnz/Sql-List-Formatter",
-    accentColor: "#2563eb",
-    image: "/images/projects/sql-formatter.webp",
+    mat: "oklch(0.45 0.05 255)",
     caseStudy: {
       overview: {
-        tr: "Yazılımcıların ve veritabanı uzmanlarının günlük işlerinde en sık karşılaştığı 'Excel'den gelen yüzlerce ID'yi SQL sorgusuna çevirme' ameleliğini tek tıkla çözen minimalist araç.",
-        en: "A focused developer productivity tool designed to eliminate the repetitive friction of transforming raw spreadsheet IDs into formatted SQL IN-clauses.",
+        tr: "Excel'den gelen yüzlerce ID'yi elle tırnaklayıp virgülle ayırma işini ortadan kaldırıyor. Listeyi yapıştırıyorsunuz, sorguya hazır hali çıkıyor.",
+        en: "It takes over the job of quoting and comma-separating hundreds of IDs from Excel by hand. Paste the list and it comes out ready for the query.",
       },
       challenge: {
-        tr: "Büyük veri listelerinde (10.000+ satır) bellek tüketimini düşük tutmak ve tırnak temizliği ile boşlukları anında işlemek.",
-        en: "Sanitizing, deduping, and splitting large datasets (10,000+ rows) without memory spikes while supporting customizable batching parameters.",
+        tr: "10.000 satırı aşan listelerde belleği şişirmeden tırnakları, boşlukları ve tekrarları temizlemek.",
+        en: "Cleaning up quotes, whitespace and duplicates in lists of 10,000+ rows without memory spikes.",
       },
       solution: {
         tr: "Python ve CustomTkinter ile bir macOS masaüstü aracı yazdım; listeyi temizliyor, tekrarları atıyor, tırnak içine alıyor, 1000'lik parçalara bölüyor ve sonucu tek tıkla panoya kopyalıyor.",
@@ -827,21 +799,21 @@ export const projectsData: ProjectItem[] = [
       },
       keyFeatures: {
         tr: [
-          "Tek tıkla otomatik tırnak içine alma ve virgülle ayırma",
-          "SQL Server 1000'lik IN limiti için otomatik parça bölme (Batching)",
-          "Boşlukları, yinelenen kayıtları ve geçersiz karakterleri filtreleme",
-          "Hafif, taşınabilir ve anında çalışan modern arayüz",
+          "Tek tıkla tırnak içine alma ve virgülle ayırma",
+          "SQL Server'ın 1000'lik IN sınırına göre otomatik bölme",
+          "Boşlukları, tekrarları ve geçersiz karakterleri temizleme",
+          "Sonucu tek tıkla panoya kopyalama",
         ],
         en: [
-          "Instant single/double quote wrapping and comma separation",
-          "Automated batch chunking to comply with SQL Server 1000-item IN limits",
-          "Whitespace trimming, deduplication, and invalid token sanitization",
-          "Lightweight, keyboard-friendly workflow with instant copy",
+          "Quote wrapping and comma separation in one click",
+          "Automatic splitting to fit SQL Server's 1000-item IN limit",
+          "Whitespace, duplicate and invalid character cleanup",
+          "One-click copy of the result",
         ],
       },
       metrics: [
-        { label: { tr: "Teknoloji", en: "Stack" }, value: "Python · CustomTkinter" },
-        { label: { tr: "Toplu Bölme", en: "Batching" }, value: { tr: "1000'lik IN Limiti", en: "1000-Item IN Limit" } },
+        { label: { tr: "Teknoloji", en: "Stack" }, value: "Python, CustomTkinter" },
+        { label: { tr: "Bölme", en: "Batching" }, value: { tr: "1000'lik parçalar", en: "1000-item chunks" } },
         { label: { tr: "Platform", en: "Platform" }, value: "macOS (Apple Silicon)" },
       ],
     },
@@ -857,16 +829,12 @@ export const experienceData: ExperienceItem[] = [
     },
     company: "Düzey",
     period: {
-      tr: "Haziran 2025 — Günümüz",
-      en: "June 2025 — Present",
+      tr: "Haziran 2025 – bugün",
+      en: "June 2025 – present",
     },
     location: {
       tr: "İstanbul, Türkiye",
       en: "Istanbul, Turkey",
-    },
-    description: {
-      tr: "Düzey'de rota optimizasyonu web uygulamaları, kurumsal B2B platformları ve e-ticaret sistemleri üzerinde yazılım geliştiriyorum; Angular, Java Spring Boot, PostgreSQL, C# ve ASP.NET Core ile SAP ve Panorama entegrasyonları kuruyorum.",
-      en: "I develop software at Düzey across route optimization web applications, enterprise B2B platforms, and e-commerce systems, and build SAP and Panorama integrations with Angular, Java Spring Boot, PostgreSQL, C#, and ASP.NET Core.",
     },
     achievements: {
       tr: [
@@ -904,16 +872,12 @@ export const experienceData: ExperienceItem[] = [
     },
     company: "D&R (Turkuvaz Medya)",
     period: {
-      tr: "Şubat 2025 — Mayıs 2025",
-      en: "Feb 2025 — May 2025",
+      tr: "Şubat – Mayıs 2025",
+      en: "February – May 2025",
     },
     location: {
       tr: "İstanbul, Türkiye",
       en: "Istanbul, Turkey",
-    },
-    description: {
-      tr: "Hangfire ile SQL Server'dan MongoDB'ye zamanlanmış veri senkronizasyonu kurdum, Jenkins ile CI/CD süreçlerini yapılandırdım ve ELK Stack ile log panoları oluşturdum.",
-      en: "I set up scheduled SQL Server to MongoDB data synchronization with Hangfire, configured Jenkins CI/CD to IIS, and built ELK Stack log dashboards.",
     },
     achievements: {
       tr: [
@@ -934,7 +898,7 @@ export const experienceData: ExperienceItem[] = [
   {
     id: "mugla-it",
     role: {
-      tr: "Bilgi İşlem / BT Stajyeri",
+      tr: "Bilgi İşlem Stajyeri",
       en: "IT Intern",
     },
     company: {
@@ -942,16 +906,12 @@ export const experienceData: ExperienceItem[] = [
       en: "Muğla Sıtkı Koçman University",
     },
     period: {
-      tr: "Temmuz 2023 — Ağustos 2023",
-      en: "July 2023 — Aug 2023",
+      tr: "Temmuz – Ağustos 2023",
+      en: "July – August 2023",
     },
     location: {
       tr: "Muğla, Türkiye",
       en: "Muğla, Turkey",
-    },
-    description: {
-      tr: "Üniversite BT ekibine ağ, sunucu ve laboratuvar bilgisayarlarının bakımında destek oldum; donanım ve yazılım arızalarını giderdim.",
-      en: "I supported the university IT team in maintaining network, server and lab computers, and fixed hardware and software issues.",
     },
     achievements: {
       tr: [
@@ -978,8 +938,8 @@ export const educationData: EducationItem = {
   },
   gpa: "3.13 / 4.0",
   details: {
-    tr: "Yazılım mühendisliği, veritabanı sistemleri, ağ mimarisi ve algoritma analizi üzerine kapsamlı mühendislik eğitimi.",
-    en: "Engineering curriculum covering software engineering, database systems, network architecture, and algorithm analysis.",
+    tr: "Yazılım mühendisliği, veritabanı sistemleri, ağ mimarisi ve algoritma analizi ağırlıklı.",
+    en: "Focused on software engineering, database systems, network architecture and algorithm analysis.",
   },
 };
 
@@ -988,7 +948,7 @@ export const skillsGrouped: Record<
   { title: LocalizedString; skills: LocalizedSkill[] }
 > = {
   backend: {
-    title: { tr: "Arka Uç & Frameworkler", en: "Backend & Frameworks" },
+    title: { tr: "Arka uç", en: "Back end" },
     skills: [
       ".NET Core",
       "C#",
@@ -1002,18 +962,18 @@ export const skillsGrouped: Record<
     ],
   },
   enterprise: {
-    title: { tr: "Kurumsal & Entegrasyon", en: "Enterprise & Integrations" },
+    title: { tr: "Kurumsal sistemler", en: "Enterprise systems" },
     skills: [
-      { tr: "SAP Entegrasyonu", en: "SAP Integration" },
-      { tr: "Panorama Entegrasyonu", en: "Panorama Integration" },
+      { tr: "SAP entegrasyonu", en: "SAP integration" },
+      { tr: "Panorama entegrasyonu", en: "Panorama integration" },
       "nopCommerce",
-      { tr: "Rota Optimizasyonu", en: "Route Optimization" },
-      { tr: "B2B & E-Ticaret", en: "B2B & E-Commerce" },
-      { tr: "Ödeme Sistemleri / POS", en: "Payment Systems / POS" },
+      { tr: "Rota optimizasyonu", en: "Route optimization" },
+      { tr: "B2B ve e-ticaret", en: "B2B and e-commerce" },
+      { tr: "Ödeme sistemleri, POS", en: "Payment systems, POS" },
     ],
   },
   frontend: {
-    title: { tr: "Ön Yüz & Web", en: "Frontend & Web" },
+    title: { tr: "Ön yüz", en: "Front end" },
     skills: [
       "Angular",
       "React",
@@ -1024,11 +984,11 @@ export const skillsGrouped: Record<
       "HTML5 / CSS3",
       "Vite",
       "Framer Motion",
-      { tr: "PWA (Çevrimdışı Web Uygulaması)", en: "PWA (Offline-First Web Apps)" },
+      "PWA",
     ],
   },
   mobile: {
-    title: { tr: "Mobil & Masaüstü", en: "Mobile & Desktop" },
+    title: { tr: "Mobil ve masaüstü", en: "Mobile and desktop" },
     skills: [
       "Kotlin",
       "Jetpack Compose",
@@ -1042,7 +1002,7 @@ export const skillsGrouped: Record<
     ],
   },
   realtime: {
-    title: { tr: "Gerçek Zamanlı & Web API'leri", en: "Real-Time & Web Platform" },
+    title: { tr: "Gerçek zamanlı web", en: "Real-time web" },
     skills: [
       "WebRTC (P2P Mesh)",
       "WebAssembly (WASM)",
@@ -1053,7 +1013,7 @@ export const skillsGrouped: Record<
     ],
   },
   database: {
-    title: { tr: "Veritabanı & Arama Motorları", en: "Databases & Storage" },
+    title: { tr: "Veritabanı ve arama", en: "Databases and search" },
     skills: [
       "PostgreSQL",
       "MS SQL Server",
@@ -1062,23 +1022,23 @@ export const skillsGrouped: Record<
       "SQLite",
       "Cloud Firestore",
       "Firebase Realtime Database",
-      { tr: "Veritabanı Optimizasyonu", en: "Database Optimization" },
-      { tr: "Sorgu Optimizasyonu (Tuning)", en: "SQL Query Tuning" },
+      { tr: "Veritabanı optimizasyonu", en: "Database optimization" },
+      { tr: "Sorgu optimizasyonu", en: "Query tuning" },
     ],
   },
   cloud: {
-    title: { tr: "Bulut & Yapay Zekâ", en: "Cloud & AI" },
+    title: { tr: "Bulut ve yapay zekâ", en: "Cloud and AI" },
     skills: [
       "Firebase (Auth, Hosting, App Check)",
       "Google Cloud Secret Manager",
       "Cloudflare TURN",
       "Gemini API",
-      { tr: "Çoklu LLM Fallback (Groq, DeepSeek, OpenRouter)", en: "Multi-LLM Fallback (Groq, DeepSeek, OpenRouter)" },
-      { tr: "Yerel AI (Ollama, Whisper)", en: "Local AI (Ollama, Whisper)" },
+      "Groq", "DeepSeek", "OpenRouter",
+      { tr: "Yerel modeller (Ollama, Whisper)", en: "Local models (Ollama, Whisper)" },
     ],
   },
   devops: {
-    title: { tr: "DevOps, CI/CD & İzleme", en: "DevOps & Monitoring" },
+    title: { tr: "CI/CD ve izleme", en: "CI/CD and monitoring" },
     skills: [
       "Jenkins (CI/CD)",
       "GitHub Actions",
@@ -1091,21 +1051,21 @@ export const skillsGrouped: Record<
     ],
   },
   testing: {
-    title: { tr: "Test Otomasyonu & Mimarisi", en: "Testing & Architecture" },
+    title: { tr: "Test ve mimari", en: "Testing and architecture" },
     skills: [
       "Selenium WebDriver",
       "NUnit",
       "Vitest",
-      { tr: "Playwright (Uçtan Uca)", en: "Playwright (E2E)" },
+      "Playwright",
       "JUnit",
-      { tr: "Firebase Emulator & Kural Testleri", en: "Firebase Emulator & Rules Testing" },
-      { tr: "Web Kazıma (Scraping)", en: "Web Scraping" },
-      { tr: "SOLID Prensipleri", en: "SOLID Principles" },
-      { tr: "OOP & Tasarım Kalıpları", en: "OOP & Design Patterns" },
+      { tr: "Firebase kural testleri", en: "Firebase rules testing" },
+      { tr: "Web kazıma", en: "Web scraping" },
+      { tr: "SOLID prensipleri", en: "SOLID principles" },
+      { tr: "OOP ve tasarım kalıpları", en: "OOP and design patterns" },
     ],
   },
   tools: {
-    title: { tr: "Araçlar & Metodolojiler", en: "Tools & Methodologies" },
+    title: { tr: "Araçlar", en: "Tools" },
     skills: ["Agile / Scrum", "Visual Studio", "SSMS", "JIRA", "Postman", "Cursor", "GitHub Copilot"],
   },
 };

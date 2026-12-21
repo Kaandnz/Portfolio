@@ -1,46 +1,53 @@
 "use client";
 
+import { Fragment } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { skillsGrouped } from "@/data/portfolioData";
+import { experienceData, skillsGrouped, type LocalizedSkill } from "@/data/portfolioData";
+import Text from "@/components/ui/Text";
 import { pick } from "@/lib/i18n";
 
-/**
- * Clean 2-column technical specification matrix: crisp typographic grouping
- * without gray pill clutter so engineering leads can scan capabilities quickly.
- */
+const [current] = experienceData;
+
+/** Named in the current job's stack, on its own ("Angular") or as the start of a phrase ("SAP integration"). */
+function usedToday(skill: LocalizedSkill): boolean {
+  const name = pick(skill, "en");
+  return current.technologies.some((tech) => name === tech || name.startsWith(`${tech} `));
+}
+
 export default function Skills() {
   const { language, t } = useLanguage();
-  const groups = Object.entries(skillsGrouped);
 
   return (
-    <section
-      id="skills"
-      className="page-shell pt-14 pb-12 min-[900px]:pt-20"
-      aria-labelledby="skills-title"
-    >
-      <div className="max-w-[66ch]">
-        <h2
-          id="skills-title"
-          className="text-[clamp(26px,3.4vw,38px)] leading-[1.12] font-semibold tracking-[-0.03em] text-ink"
-        >
-          {t.skills.heading1} {t.skills.heading2}
-        </h2>
-        <p className="mt-2.5 text-[15.5px] leading-[1.6] text-ink-secondary">{t.skills.subtitle}</p>
-      </div>
+    <section id="skills" className="page-shell pb-20 min-[900px]:pb-32" aria-labelledby="skills-title">
+      <div className="section-split">
+        <div>
+          <h2 id="skills-title" className="section-title">
+            {t.skills.title}
+          </h2>
+          <p className="section-lead">{t.skills.subtitle}</p>
+        </div>
 
-      <dl className="mt-8 grid border-t border-line lg:grid-cols-2">
-        {groups.map(([key, group], idx) => (
-          <div
-            key={key}
-            className={`border-b border-line py-5 ${idx % 2 === 0 ? "lg:pr-8" : "lg:border-l lg:pl-8"}`}
-          >
-            <dt className="data-mono text-[12px] font-medium text-accent">{group.title[language]}</dt>
-            <dd className="mt-2 text-[14.5px] leading-[1.65] text-ink-secondary">
-              {group.skills.map((skill) => pick(skill, language)).join(" · ")}
-            </dd>
-          </div>
-        ))}
-      </dl>
+        <dl>
+          {Object.entries(skillsGrouped).map(([key, group]) => (
+            <div
+              key={key}
+              className="grid gap-x-8 gap-y-1 border-t border-line py-4 sm:grid-cols-[180px_minmax(0,1fr)]"
+            >
+              <dt className="text-[16.5px] leading-[1.6] font-semibold">{group.title[language]}</dt>
+              <dd className="text-[16.5px] leading-[1.6] text-ink-muted">
+                {group.skills.map((skill, i) => (
+                  <Fragment key={pick(skill, "en")}>
+                    {i > 0 && ", "}
+                    <span className={usedToday(skill) ? "font-medium text-ink" : undefined}>
+                      <Text>{pick(skill, language)}</Text>
+                    </span>
+                  </Fragment>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }
