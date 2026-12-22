@@ -16,18 +16,18 @@ type OnOpen = (project: ProjectItem, trigger: HTMLElement) => void;
 function Mat({ project, className }: { project: ProjectItem; className?: string }) {
   const { language, t } = useLanguage();
   const image = projectImages[project.id];
-  const mat = { "--mat": project.mat } as CSSProperties;
+  const tint = { "--hue": project.hue } as CSSProperties;
 
   if (!image) {
     return (
-      <div className="mat flex min-h-44 items-end p-6 sm:p-9" style={mat}>
+      <div className="tint mat flex min-h-44 items-end p-6 sm:p-9" style={tint}>
         <p className="max-w-[34ch] text-[19px] leading-[1.4] font-medium sm:text-[22px]">{t.projects.internalNote}</p>
       </div>
     );
   }
 
   return (
-    <div className={cn("mat mat-rise", className)} style={mat}>
+    <div className={cn("tint mat mat-rise", className)} style={tint}>
       <div data-shot className={cn("shot shot-lift", image.shape === "portrait" ? "shot-phone" : "shot-corner")}>
         {/* Static export with unoptimized images: a plain img with intrinsic size. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}

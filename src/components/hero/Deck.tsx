@@ -51,12 +51,12 @@ export default function Deck({
           return (
             <li
               key={project.id}
-              className={styles.card}
+              className={cn("tint", styles.card)}
               data-case={project.id}
               data-active={index === active ? "" : undefined}
               style={
                 {
-                  "--mat": project.mat,
+                  "--hue": project.hue,
                   "--index": index,
                   "--after": index > active ? 1 : 0,
                 } as CSSProperties

@@ -135,14 +135,14 @@ export default function ProjectModal({
           </div>
 
           <div
-            className={cn("mat", image ? "px-5 pt-6 sm:px-14 sm:pt-12" : "flex min-h-48 items-end p-6 sm:p-9")}
-            style={{ "--mat": project.mat } as CSSProperties}
+            className={cn("tint mat", image ? "px-5 pt-6 sm:px-14 sm:pt-12" : "flex min-h-48 items-end p-6 sm:p-9")}
+            style={{ "--hue": project.hue } as CSSProperties}
           >
             {image ? (
               <div
                 data-shot
                 className={cn(
-                  "mx-auto overflow-hidden shadow-[0_18px_44px_-14px_rgb(0_0_0/0.5)]",
+                  "mx-auto overflow-hidden shadow-(--shadow-shot)",
                   portrait ? "w-[min(260px,70%)] rounded-t-[18px]" : "rounded-t-[7px]",
                 )}
               >
