@@ -25,13 +25,13 @@ const meta = {
   tr: {
     title: "Kağan Deniz, Full Stack Geliştirici",
     description:
-      "Ben Kağan Deniz, İstanbul'da Full Stack Geliştiriciyim. Düzey'de .NET Core / C# ve Java Spring Boot ile B2B, e-ticaret ve rota optimizasyonu sistemleri geliştiriyorum; kendi zamanımda WebRTC, yapay zekâ, Android ve macOS üzerinde ürünler yayınlıyorum.",
+      "Ben Kağan Deniz, İstanbul'da Full Stack Geliştiriciyim. Düzey'de .NET Core / C# ve Java Spring Boot ile B2B, e-ticaret ve rota optimizasyonu sistemleri geliştiriyorum; kendi zamanımda WebRTC, yapay zekâ, Android, Windows ve macOS üzerinde ürünler yayınlıyorum.",
     locale: "tr_TR",
   },
   en: {
     title: "Kağan Deniz, Full Stack Developer",
     description:
-      "I'm Kağan Deniz, a Full Stack Developer in Istanbul. I build B2B, e-commerce and route optimization systems at Düzey with .NET Core / C# and Java Spring Boot, and ship my own products across WebRTC, AI, Android and macOS.",
+      "I'm Kağan Deniz, a Full Stack Developer in Istanbul. I build B2B, e-commerce and route optimization systems at Düzey with .NET Core / C# and Java Spring Boot, and ship my own products across WebRTC, AI, Android, Windows and macOS.",
     locale: "en_US",
   },
 } as const;

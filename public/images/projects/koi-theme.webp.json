@@ -1,4 +1,4 @@
 {
-  "prompt": "origin: real screenshot of Koi Theme by Kağan Deniz (pre-existing repo asset at commit 82af27d); a full-desktop capture kept whole and only re-encoded by scripts/crop-shots.mjs, rect 0,0,1600,1000 of the 1600x1000 original; no generated content",
-  "createdAt": "2026-11-27T21:32:59.803Z"
+  "prompt": "origin: real screenshot of WP Hub by Kağan Deniz (launcher window of the running Windows app, version 1.3.0, window sized to 1376x834 and captured without its title bar); kept whole and only re-encoded to WebP (quality 80), no crop; no generated content",
+  "createdAt": "2026-12-22T06:08:05.928Z"
 }
