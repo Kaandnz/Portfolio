@@ -1,4 +1,4 @@
 {
-  "prompt": "origin: real screenshot of SquadVoice by Kağan Deniz (pre-existing repo asset at commit 82af27d); cropped to the bare UI by scripts/crop-shots.mjs, rect 112,166,1376,834 of the 1600x1000 framed original; no generated content",
-  "createdAt": "2026-11-27T21:32:58.431Z"
+  "prompt": "origin: real screenshot of SquadVoice by Kağan Deniz (docs/screenshots/screen-share.png in github.com/Kaandnz/SquadVoice, demo users on a local emulator); kept whole, scaled to 1376px wide and re-encoded to WebP (quality 82), no crop; no generated content",
+  "createdAt": "2026-12-22T06:06:17.724Z"
 }

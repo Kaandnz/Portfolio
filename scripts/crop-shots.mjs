@@ -33,12 +33,10 @@ const WEBP = { quality: 82, effort: 6 };
 const SHOTS = [
   { id: "duzey-sfa-b2b", file: "duzey-market.webp", app: "Düzey Market (duzeymarket.com)", rect: [112, 162, 1376, 704] },
   { id: "duzey-route-opt", file: "route-opt.webp", app: "the Düzey route optimization planner", rect: [112, 163, 1376, 704] },
-  { id: "squadvoice", file: "squadvoice.webp", app: "SquadVoice", rect: [112, 166, 1376, 834] },
   { id: "sql-game", file: "sql-game.webp", app: "SQL Quest", rect: [112, 166, 1376, 834] },
   { id: "dailyrota", file: "dailyrota.webp", app: "Rota · DailyTracker", rect: [112, 166, 1376, 834] },
   { id: "elementa", file: "elementa.webp", app: "Elementa", rect: [113, 167, 1374, 828] },
   { id: "sql-formatter", file: "sql-formatter.webp", app: "SQL List Formatter", rect: [112, 163, 1376, 837] },
-  { id: "koi-theme", file: "koi-theme.webp", app: "Koi Theme", rect: [0, 0, 1600, 1000], whole: true },
   { id: "nodoomscroll", file: "nodoomscroll.webp", app: "NoDoomScroll", rect: [398, 180, 352, 754] },
   { id: "dnz-market", file: "dnz-market.webp", app: "DNZ Market", rect: [398, 180, 352, 739] },
 ];
@@ -58,9 +56,7 @@ function readOriginal(file) {
 
 function provenance(shot) {
   const rect = shot.rect.join(",");
-  const step = shot.whole
-    ? `a full-desktop capture kept whole and only re-encoded by scripts/crop-shots.mjs, rect ${rect} of the 1600x1000 original`
-    : `cropped to the bare UI by scripts/crop-shots.mjs, rect ${rect} of the 1600x1000 framed original`;
+  const step = `cropped to the bare UI by scripts/crop-shots.mjs, rect ${rect} of the 1600x1000 framed original`;
   return `origin: real screenshot of ${shot.app} by Kağan Deniz (pre-existing repo asset at commit ${SOURCE_REF}); ${step}; no generated content`;
 }
 

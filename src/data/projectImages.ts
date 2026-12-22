@@ -46,14 +46,15 @@ export const projectImages: Record<string, ProjectImage> = {
       en: "Rota · DailyTracker home: assistant command field, budget and payment summaries",
     },
   },
+  // Not from scripts/crop-shots.mjs: the app repo's own docs/screenshots/screen-share.png, scaled down whole.
   squadvoice: {
     src: "/images/projects/squadvoice.webp",
     width: 1376,
-    height: 834,
+    height: 860,
     shape: "landscape",
     alt: {
-      tr: "SquadVoice oyun odası: ekran yayını, katılımcı kartları ve oda sohbeti",
-      en: "SquadVoice game room: screen share, participant cards and room chat",
+      tr: "SquadVoice oyun odası: ekran yayını, odadaki kişiler, görüşme çubuğu ve oda sohbeti",
+      en: "SquadVoice game room: screen share, the people in the room, call controls and room chat",
     },
   },
   "sql-game": {
@@ -86,14 +87,15 @@ export const projectImages: Record<string, ProjectImage> = {
       en: "DNZ Market phone screen: barcode scan and product price",
     },
   },
+  // Not from scripts/crop-shots.mjs: the running Windows app's launcher window, without its title bar.
   "koi-theme": {
     src: "/images/projects/koi-theme.webp",
-    width: 1600,
-    height: 1000,
+    width: 1376,
+    height: 834,
     shape: "landscape",
     alt: {
-      tr: "Koi Theme, WP Hub'ın ilk sürümü: Mac masaüstünde parlayan koi göleti, menü çubuğu menüsü ve ayarlar penceresi",
-      en: "Koi Theme, the first version of WP Hub: glowing koi pond on the Mac desktop, menu bar menu and settings window",
+      tr: "WP Hub'ın açılış penceresi: koi havuzu, Orta Çağ kuşatması, balıkçı limanı ve minyatür demiryolu yan yana",
+      en: "The WP Hub launcher: koi pond, medieval siege, fishing harbor and miniature railway side by side",
     },
   },
   nodoomscroll: {
