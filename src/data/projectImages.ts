@@ -36,14 +36,15 @@ export const projectImages: Record<string, ProjectImage> = {
       en: "Route optimization planning screen: vehicle list, ordered delivery stops and routes on a map",
     },
   },
+  // Not from scripts/crop-shots.mjs: the live site with its built-in sample records, captured at 1376x834.
   dailyrota: {
     src: "/images/projects/dailyrota.webp",
     width: 1376,
     height: 834,
     shape: "landscape",
     alt: {
-      tr: "Rota · DailyTracker ana sayfası: asistan komut alanı, bütçe ve ödeme özetleri",
-      en: "Rota · DailyTracker home: assistant command field, budget and payment summaries",
+      tr: "Rota ana ekranı: haftanın planı, bugün harcanabilecek tutar, günün işleri, aylık harcama ve alışveriş listesi",
+      en: "Rota home screen: the week ahead, what can be spent today, the day's jobs, monthly spending and the grocery list",
     },
   },
   // Not from scripts/crop-shots.mjs: the app repo's own docs/screenshots/screen-share.png, scaled down whole.
