@@ -33,7 +33,6 @@ const WEBP = { quality: 82, effort: 6 };
 const SHOTS = [
   { id: "duzey-sfa-b2b", file: "duzey-market.webp", app: "Düzey Market (duzeymarket.com)", rect: [112, 162, 1376, 704] },
   { id: "duzey-route-opt", file: "route-opt.webp", app: "the Düzey route optimization planner", rect: [112, 163, 1376, 704] },
-  { id: "sql-game", file: "sql-game.webp", app: "SQL Quest", rect: [112, 166, 1376, 834] },
   { id: "elementa", file: "elementa.webp", app: "Elementa", rect: [113, 167, 1374, 828] },
   { id: "sql-formatter", file: "sql-formatter.webp", app: "SQL List Formatter", rect: [112, 163, 1376, 837] },
   { id: "nodoomscroll", file: "nodoomscroll.webp", app: "NoDoomScroll", rect: [398, 180, 352, 754] },

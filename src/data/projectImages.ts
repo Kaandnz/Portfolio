@@ -58,14 +58,15 @@ export const projectImages: Record<string, ProjectImage> = {
       en: "SquadVoice game room: screen share, the people in the room, call controls and room chat",
     },
   },
+  // Not from scripts/crop-shots.mjs: the live site's home page in its dark theme, captured at 1376x834.
   "sql-game": {
     src: "/images/projects/sql-game.webp",
     width: 1376,
     height: 834,
     shape: "landscape",
     alt: {
-      tr: "SQL Quest ana ekranı: vaka sorgusu, canlı çıktı tablosu ve müfredat ilerlemesi",
-      en: "SQL Quest main screen: case query, live result table and curriculum progress",
+      tr: "SQL Studio ana sayfası: bir sorgunun WHERE adımı, elenen ve kalan satırlar tabloda işaretli",
+      en: "SQL Studio home page: the WHERE step of a query, with dropped and kept rows marked in the table",
     },
   },
   elementa: {
