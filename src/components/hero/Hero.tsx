@@ -44,8 +44,8 @@ export default function Hero({
               type="button"
               aria-haspopup="dialog"
               data-active={index === active ? "" : undefined}
-              style={{ "--mat": showcase[index].mat } as CSSProperties}
-              className="hero-word"
+              style={{ "--hue": showcase[index].hue } as CSSProperties}
+              className="tint hero-word"
               onPointerEnter={(event) => {
                 if (event.pointerType === "mouse") setActive(index);
               }}

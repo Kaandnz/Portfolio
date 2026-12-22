@@ -15,8 +15,8 @@ export interface ProjectItem {
   /** Overrides the default live-link label, e.g. when the link is a company site rather than the app itself. */
   liveLabel?: LocalizedString;
   githubUrl?: string;
-  /** Colour of the mat behind the screenshot, taken from the product's own interface. */
-  mat: string;
+  /** Hue of the product's own interface, in oklch degrees. `.tint` in globals.css decides how dark and how muted it gets. */
+  hue: number;
   /** An internal company app: no screenshot or links; its mat carries a short note instead. */
   internal?: boolean;
   caseStudy: {
@@ -80,7 +80,7 @@ export const projectsData: ProjectItem[] = [
     },
     technologies: [".NET Core", "C#", "ASP.NET Core", "nopCommerce", "MS SQL Server", "Payment Systems", "SAP", "Panorama", "RESTful APIs"],
     liveUrl: "https://www.duzeymarket.com/",
-    mat: "oklch(0.47 0.15 268)",
+    hue: 268,
     caseStudy: {
       overview: {
         tr: "Düzey'in bayi ve müşterileri için sipariş, dinamik fiyatlandırma, kampanya indirimleri ve online ödeme süreçlerini yürüten B2B ve e-ticaret platformu.",
@@ -141,7 +141,7 @@ export const projectsData: ProjectItem[] = [
     technologies: ["Java Spring Boot", "Angular", "PostgreSQL", "SAP Integration", "Panorama", "RESTful APIs", "Docker"],
     liveUrl: "https://duzey.com.tr",
     liveLabel: { tr: "Düzey (şirket sitesi)", en: "Düzey (company site)" },
-    mat: "oklch(0.5 0.085 158)",
+    hue: 158,
     caseStudy: {
       overview: {
         tr: "Dağıtım araçları için harita üzerinden rota planlama, araç ve sürücü yönetimi ve sevkiyat raporlaması sunan kurumsal web platformu.",
@@ -204,7 +204,7 @@ export const projectsData: ProjectItem[] = [
       en: "An internal app used by Düzey staff: sales teams send discount and special price requests for approval through it. It runs on a Next.js 16 front end and a .NET 9 / nopCommerce back end; I built most of the approval back end and some of the portal's screens.",
     },
     technologies: [".NET 9", "C#", "Next.js 16", "TypeScript", "nopCommerce", "Panorama"],
-    mat: "oklch(0.42 0.075 305)",
+    hue: 305,
     caseStudy: {
       overview: {
         tr: "Düzey'in satış ekipleri, bölge müdürleri ve finans onaycıları için geliştirilen kurum içi iskonto ve özel fiyat onay portalı.",
@@ -274,7 +274,7 @@ export const projectsData: ProjectItem[] = [
     ],
     liveUrl: "https://squadvoice-kaandnz.web.app/",
     githubUrl: "https://github.com/Kaandnz/SquadVoice",
-    mat: "oklch(0.46 0.14 328)",
+    hue: 328,
     caseStudy: {
       overview: {
         tr: "Küçük arkadaş gruplarının oyun oynarken veya takılırken kullanacağı; davetle girilen, sıfır maliyetli ve tamamen kendi kontrolündeki sesli/görüntülü iletişim platformu. Firebase'i yalnızca oturum açma, sohbet ve WebRTC sinyalleşmesi için kullanıyorum; medya hiçbir sunucuya uğramıyor.",
@@ -343,7 +343,7 @@ export const projectsData: ProjectItem[] = [
     ],
     liveUrl: "https://dailyrota.web.app",
     githubUrl: "https://github.com/Kaandnz/DailyRota",
-    mat: "oklch(0.54 0.135 45)",
+    hue: 45,
     caseStudy: {
       overview: {
         tr: "Bütçe, görev, alışveriş ve takvim ayrı ayrı uygulamalarda duruyordu; hepsini tek yerde topladım. \"Marketten süt ve deterjan aldım 350 TL tuttu\" yazmak yetiyor: uygulama ne yapacağını önce gösteriyor, onaylayınca kaydediyor. Veriler tam JSON yedeği olarak dışarı alınabiliyor.",
@@ -401,7 +401,7 @@ export const projectsData: ProjectItem[] = [
     technologies: ["React", "TypeScript", "SQL (WASM)", "Tailwind CSS", "Firebase", "Web Audio API"],
     liveUrl: "https://learn-sql-game.web.app/",
     githubUrl: "https://github.com/Kaandnz/SQL-Game",
-    mat: "oklch(0.5 0.09 76)",
+    hue: 76,
     caseStudy: {
       overview: {
         tr: "SQL'i vaka çözerek öğreten bir tarayıcı oyunu. Yazılımcılar ve veri analistleri, siber suç ve mali denetim dosyalarında SELECT'ten Window Functions ve Recursive CTE'lere kadar sorgu yazarak ilerliyor. Vakalar kurgusal.",
@@ -459,7 +459,7 @@ export const projectsData: ProjectItem[] = [
     technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Firebase", "Web Audio API"],
     liveUrl: "https://periodictableviewer.web.app",
     githubUrl: "https://github.com/Kaandnz/PeriodicTable",
-    mat: "oklch(0.45 0.09 245)",
+    hue: 245,
     caseStudy: {
       overview: {
         tr: "Duvardaki periyodik tablonun kurcalanabilen hali. Elementlerin elektron dizilimini inceleyebiliyor, sıcaklığı değiştirip hangilerinin eridiğini ya da buharlaştığını görebiliyorsunuz.",
@@ -529,7 +529,7 @@ export const projectsData: ProjectItem[] = [
     ],
     liveUrl: "https://dnzbarcode.web.app",
     githubUrl: "https://github.com/Kaandnz/DNZ-Market",
-    mat: "oklch(0.5 0.1 152)",
+    hue: 152,
     caseStudy: {
       overview: {
         tr: "Kâğıt fiyat listeleri ve ezberle yürüyen bir bakkalın fiyat, stok ve satış işlerini ek donanım gerektirmeden, yalnızca telefon kamerasıyla yönetilebilir hale getiren çok kullanıcılı market uygulaması.",
@@ -586,7 +586,7 @@ export const projectsData: ProjectItem[] = [
     },
     technologies: ["Swift", "AppKit", "SwiftUI", "WKWebView", "WebGL", "JavaScript", "Node.js Tests"],
     githubUrl: "https://github.com/Kaandnz/Koi-Theme-Mac",
-    mat: "oklch(0.43 0.07 195)",
+    hue: 195,
     caseStudy: {
       overview: {
         tr: "Masaüstü duvar kâğıdını yaşayan bir sahneye çeviren macOS uygulaması. İlk sürümü tek bir koi göleti olan Koi Theme'di; aynı altyapının üzerine bir ortaçağ kuşatması, bir balıkçı limanı ve bir minyatür demiryolu ekleyerek onu WP Hub'a dönüştürdüm. Her dünya tıklamalara tepki veriyor, ışığı gün saatine ya da macOS görünümüne göre değişebiliyor.",
@@ -657,7 +657,7 @@ export const projectsData: ProjectItem[] = [
       "Firebase App Distribution",
     ],
     githubUrl: "https://github.com/Kaandnz/NoDoomScroll",
-    mat: "oklch(0.5 0.09 232)",
+    hue: 232,
     caseStudy: {
       overview: {
         tr: "Kısa video platformlarının farkında olmadan saatler tüketen sonsuz kaydırma akışlarına karşı, uygulamaların kendisini engellemeden yalnızca bağımlılık yaratan akışı hedefleyen bir dijital sağlık aracı.",
@@ -725,7 +725,7 @@ export const projectsData: ProjectItem[] = [
       "MCP (Model Context Protocol)",
     ],
     githubUrl: "https://github.com/Kaandnz/DbDeploymentScriptTool",
-    mat: "oklch(0.48 0.11 40)",
+    hue: 40,
     caseStudy: {
       overview: {
         tr: "Canlı geçiş anı için tasarladığım, genel amaçlı not uygulamalarının yerini alan kişisel bir araç: hangi repoda canlıya bekleyen ne var bir bakışta görünüyor, geçiş günü ise sakin, aşama sıralı bir kontrol listesi üzerinden ilerleniyor. Arayüz Türkçe; macOS ve Windows'ta çalışıyor.",
@@ -783,7 +783,7 @@ export const projectsData: ProjectItem[] = [
     },
     technologies: ["Python", "CustomTkinter", "Tkinter", "PyInstaller", "macOS (Apple Silicon)", "SQL", "unittest"],
     githubUrl: "https://github.com/Kaandnz/Sql-List-Formatter",
-    mat: "oklch(0.45 0.05 255)",
+    hue: 255,
     caseStudy: {
       overview: {
         tr: "Excel'den gelen yüzlerce ID'yi elle tırnaklayıp virgülle ayırma işini ortadan kaldırıyor. Listeyi yapıştırıyorsunuz, sorguya hazır hali çıkıyor.",

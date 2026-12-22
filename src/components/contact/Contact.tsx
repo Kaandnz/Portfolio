@@ -8,17 +8,17 @@ import CopyEmail from "@/components/ui/CopyEmail";
 import Text from "@/components/ui/Text";
 import TextLink from "@/components/ui/TextLink";
 
-/** The page turns light for its last word: the address itself, set as large as it fits. */
+/** The page's last word is the address itself, set as large as it fits, on a slightly raised ground. */
 export default function Contact() {
   const { t } = useLanguage();
 
   return (
-    <section id="contact" className="on-light scroll-mt-0!" aria-labelledby="contact-title">
+    <section id="contact" className="bg-surface scroll-mt-0!" aria-labelledby="contact-title">
       <div className="page-shell pt-20 pb-16 min-[900px]:pt-32 min-[900px]:pb-24">
         <h2 id="contact-title" className="section-title">
           {t.contact.heading}
         </h2>
-        <p className="mt-4 max-w-[54ch] text-[18px] leading-[1.55] text-canvas/75">
+        <p className="mt-4 max-w-[54ch] text-[18px] leading-[1.55] text-ink-secondary">
           <Text>{t.contact.subtitle}</Text>
         </p>
 

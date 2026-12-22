@@ -1,6 +1,6 @@
 ---
 name: Kağan Deniz Portfolio
-description: A bilingual single-page portfolio on a warm near-black ground. One typeface, no accent colour; every colour on the page is a flat mat taken from the product shown on it.
+description: A bilingual single-page portfolio on a warm near-black ground. One typeface, no accent colour; each project sits on a dark mat tinted with the hue of its own interface.
 colors:
   canvas: "#111110"
   surface: "#1a1a18"
@@ -10,11 +10,11 @@ colors:
   line: "rgb(239 238 233 / 0.14)"
   line-strong: "rgb(239 238 233 / 0.32)"
   dialog-scrim: "rgb(9 9 8 / 0.82)"
-  mat-b2b: "oklch(0.47 0.15 268)"
-  mat-route: "oklch(0.5 0.085 158)"
-  mat-iskonto: "oklch(0.42 0.075 305)"
-  mat-squadvoice: "oklch(0.46 0.14 328)"
-  mat-rota: "oklch(0.54 0.135 45)"
+  mat-b2b: "oklch(0.28 0.035 268)"
+  mat-route: "oklch(0.28 0.035 158)"
+  mat-iskonto: "oklch(0.28 0.035 305)"
+  mat-squadvoice: "oklch(0.28 0.035 328)"
+  mat-rota: "oklch(0.28 0.035 45)"
 typography:
   display:
     fontFamily: "Familjen Grotesk, system-ui, sans-serif"
@@ -87,22 +87,21 @@ components:
 
 **Creative North Star: "The work supplies the colour"**
 
-The page is quiet: a warm near-black ground, warm off-white type, one typeface. Colour only arrives with a product. Each screenshot is mounted on a flat mat in a colour from that product's own interface, the way a print is mounted on card, and the four products named in the opening sentence are underlined in the colour of their mat.
+The page is quiet: a warm near-black ground, warm off-white type, one typeface. The screenshots are the only saturated thing on it. Each one is mounted on a flat, dark mat carrying a trace of that product's own hue, the way a print is mounted on card, and the four products named in the opening sentence are underlined in the same hue.
 
 The opening is one first-person sentence, not a headline with a badge over it. It is also the control for the deck under it: pointing at a product's name brings its card forward.
 
-This replaced an earlier dark look built on Inter, a periwinkle accent, a hero glow and identical grey cards, which read as a template. Do not bring those back.
+This replaced an earlier dark look built on Inter, a periwinkle accent, a hero glow and identical grey cards, which read as a template. The first version of the mats used each product's full colour; as large blocks they fought the black ground and each other. Do not bring either back.
 
 ## Colors
 
-- **Ground and ink** are the tokens in `src/app/globals.css`. Canvas for the page, surface for the case-study sheet.
+- **Ground and ink** are the tokens in `src/app/globals.css`. Canvas for the page, surface for the case-study sheet and the closing contact band.
 - **Ink steps:** ink for what must be read, ink-secondary for prose, ink-muted for metadata. All three clear 4.5:1 on canvas and surface.
-- **Mats** are a `mat` value on each project in `src/data/portfolioData.ts`. The five in the frontmatter are examples; the data file is the source.
-- **The closing band** (`.on-light`) swaps ink and canvas for the contact section and footer. It is the only light surface.
+- **Project colours** come from one number: `hue` on each project in `src/data/portfolioData.ts`. `.tint` in `globals.css` turns it into the mat (`--mat`), the fill behind the active word in the opening sentence (`--mark`) and the line under the others (`--rule`). The five mats in the frontmatter are examples.
 
 **The No Accent Rule.** There is no brand accent. Links, buttons, focus rings and the current section are drawn in ink. If something seems to need a colour, it needs a product behind it.
 
-**The Mat Contrast Rule.** Ink on a mat must reach 4.5:1. In practice lightness stays at or below 0.54.
+**The Same Darkness Rule.** Every project gets the same lightness and chroma; only the hue changes. No project may carry its own, stronger colour. To make the mats lighter or richer, change `.tint` for all of them at once.
 
 ## Typography
 
@@ -123,7 +122,7 @@ Turkish compounds such as "e-ticaret" go through `components/ui/Text.tsx`, which
 
 ## Elevation & Depth
 
-Flat. The one shadow on the page is under a screenshot on its mat (`0 18px 44px -14px`), because the picture really does sit on top of something. The case-study sheet has a larger one over its scrim. Nothing else floats, glows or blurs.
+Flat. The one shadow on the page (`--shadow-shot`) is under a screenshot on its mat, because the picture really does sit on top of something. It includes a faint hairline so dark screenshots keep their edge on a dark mat. The case-study sheet has a larger one over its scrim. Nothing else floats, glows or blurs.
 
 ## Shapes
 
@@ -151,7 +150,7 @@ Flat. The one shadow on the page is under a screenshot on its mat (`0 18px 44px 
 
 ### Do:
 
-- Take a new product's mat from its own interface, then check the contrast.
+- Give a new product the hue of its own interface and nothing else.
 - Show real screenshots at a size where the interface can be read.
 - Animate transforms and opacity only.
 - Check 320px, 390px, 768px, 1024px and 1440px in both languages; Turkish lines run longer.

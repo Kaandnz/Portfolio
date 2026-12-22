@@ -9,15 +9,15 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="on-light">
+    <footer className="bg-surface">
       <div className="page-shell pb-8">
-        <div className="flex flex-col justify-between gap-x-8 gap-y-2 border-t border-canvas/20 pt-5 text-[15.5px] text-canvas/75 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-x-8 gap-y-2 border-t border-line pt-5 text-[15.5px] text-ink-secondary sm:flex-row sm:items-center">
           <p>
             © {year} {personalInfo.name}. {t.footer.builtWith}
           </p>
           <a
             href="#main"
-            className="group/link inline-flex min-h-11 shrink-0 items-center gap-1.5 self-start font-medium text-canvas"
+            className="group/link inline-flex min-h-11 shrink-0 items-center gap-1.5 self-start font-medium text-ink"
           >
             <span className="link">{t.footer.backToTop}</span>
             <ArrowUp
