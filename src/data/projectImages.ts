@@ -58,6 +58,17 @@ export const projectImages: Record<string, ProjectImage> = {
       en: "SquadVoice game room: screen share, the people in the room, call controls and room chat",
     },
   },
+  // Not from scripts/crop-shots.mjs: directions on the live site, a 1376x834 viewport captured at 1.4x because its tile spans the full row.
+  "istanbul-ulasim": {
+    src: "/images/projects/istanbul-ulasim.webp",
+    width: 1926,
+    height: 1168,
+    shape: "landscape",
+    alt: {
+      tr: "İstanbul Ulaşım: Taksim'den Kadıköy'e 39 dakikalık yolculuk, otobüs ve vapur haritada çizili, altta günün saati ve yoldaki araç sayısı",
+      en: "İstanbul Ulaşım: a 39-minute trip from Taksim to Kadıköy by bus and ferry drawn on the map, with the time of day and the number of vehicles running below",
+    },
+  },
   // Not from scripts/crop-shots.mjs: the live site's home page in its dark theme, captured at 1376x834.
   "sql-game": {
     src: "/images/projects/sql-game.webp",

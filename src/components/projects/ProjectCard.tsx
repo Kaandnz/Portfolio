@@ -97,12 +97,13 @@ export function WorkEntry({ project, onOpen }: { project: ProjectItem; onOpen: O
 
 /**
  * Column spans on the 12-column grid (6 from sm). They follow the shape of each
- * picture and add up to full rows in every filter: 7+5, 5+7 for the web products,
+ * picture and add up to full rows in every filter: 7+5, 12, 5+7 for the web products,
  * 4+8, 4+4+4 for the mobile and desktop ones.
  */
 const tileLayout: Record<string, { span: string; mat: string }> = {
   squadvoice: { span: "sm:col-span-6 lg:col-span-7", mat: "lg:h-[400px]" },
   dailyrota: { span: "sm:col-span-6 lg:col-span-5", mat: "lg:h-[400px]" },
+  "istanbul-ulasim": { span: "sm:col-span-6 lg:col-span-12", mat: "sm:h-[380px] lg:h-[560px]" },
   "sql-game": { span: "sm:col-span-3 lg:col-span-5", mat: "lg:h-[380px]" },
   elementa: { span: "sm:col-span-3 lg:col-span-7", mat: "lg:h-[380px]" },
   "dnz-market": { span: "sm:col-span-3 lg:col-span-4", mat: "lg:h-[430px]" },

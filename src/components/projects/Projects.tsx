@@ -22,7 +22,7 @@ const work = [
 const own = projectsData.filter((p) => !isWork(p));
 const modalOrder = [...work, ...own];
 
-const webIds = new Set(["squadvoice", "dailyrota", "sql-game", "elementa"]);
+const webIds = new Set(["squadvoice", "dailyrota", "istanbul-ulasim", "sql-game", "elementa"]);
 const ownBy: Record<OwnFilter, ProjectItem[]> = {
   all: own,
   web: own.filter((p) => webIds.has(p.id)),

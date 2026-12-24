@@ -35,7 +35,7 @@ export const translations = {
         "Geliştirilmesinde yer aldığım, canlıda çalışan B2B, e-ticaret ve rota optimizasyonu sistemleri, bir de kurum içi onay portalı.",
       ownTitle: "Kendi ürünlerim",
       ownSubtitle:
-        "Kendi zamanımda yazdıklarım: sorguları tarayıcıda canlandıran bir SQL öğrenme sitesi, sunucusuz sesli sohbet, bakkal için barkod uygulaması, Windows ve Mac için canlı duvar kâğıdı ve diğerleri.",
+        "Kendi zamanımda yazdıklarım: İstanbul'un toplu taşımasını gösteren 3D harita, sorguları tarayıcıda canlandıran bir SQL öğrenme sitesi, sunucusuz sesli sohbet, bakkal için barkod uygulaması, Windows ve Mac için canlı duvar kâğıdı ve diğerleri.",
       filterLabel: "Ürünleri filtrele",
       filterAll: "Tümü",
       filterWeb: "Web",
@@ -118,7 +118,7 @@ export const translations = {
         "The B2B, e-commerce and route optimization systems I help build, all in production, plus an internal approval portal.",
       ownTitle: "My own products",
       ownSubtitle:
-        "Things I build on my own time: a site that teaches SQL by animating queries in the browser, voice chat with no media server, a barcode app for a grocery, live wallpaper for Windows and Mac, and more.",
+        "Things I build on my own time: a 3D map of Istanbul's public transport, a site that teaches SQL by animating queries in the browser, voice chat with no media server, a barcode app for a grocery, live wallpaper for Windows and Mac, and more.",
       filterLabel: "Filter products",
       filterAll: "All",
       filterWeb: "Web",

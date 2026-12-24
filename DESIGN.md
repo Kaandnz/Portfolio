@@ -117,7 +117,7 @@ Turkish compounds such as "e-ticaret" go through `components/ui/Text.tsx`, which
 
 - `.page-shell` is 1280px wide with 20px gutters, 40px from 640px.
 - `.section-split` (work, experience, skills) puts the section heading in a 4/12 column that stays in view while its content scrolls past in the other 8. It stacks below 1024px.
-- Own products sit on a 12-column grid whose spans follow the shape of each picture (`tileLayout` in `ProjectCard.tsx`): 7+5, 5+7, 4+8, 4+4+4. Every filter must still end in full rows; check this when adding a product.
+- Own products sit on a 12-column grid whose spans follow the shape of each picture (`tileLayout` in `ProjectCard.tsx`): 7+5, 12, 5+7, 4+8, 4+4+4. Every filter must still end in full rows; check this when adding a product.
 - The deck lies horizontal from 900px and vertical below.
 
 ## Elevation & Depth

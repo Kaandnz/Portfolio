@@ -379,6 +379,78 @@ export const projectsData: ProjectItem[] = [
     },
   },
   {
+    id: "istanbul-ulasim",
+    title: "İstanbul Ulaşım",
+    year: "2026",
+    category: {
+      tr: "Web, harita",
+      en: "Web, map",
+    },
+    role: {
+      tr: "Kişisel proje",
+      en: "Personal project",
+    },
+    tagline: {
+      tr: "İstanbul'un toplu taşımasını yaşayan bir 3D haritada gösteren site. Yol tarifi de arama da tarayıcıda çalışıyor, arkada sunucu yok.",
+      en: "A site that puts Istanbul's public transport on a living 3D map. Directions and search both run in the browser, with no server behind them.",
+    },
+    description: {
+      tr: "Otobüs, metro, tramvay, Marmaray, vapur, minibüs ve dolmuşu tek haritada topladım: 1.204 hat ve 427 bin sefer. Günün her anında hangi aracın nerede olması gerektiğini tarifeden hesaplıyor, kapıdan kapıya yol tarifi veriyor. Aynı şehirde araba sürülebiliyor ya da gerçek bir hatta şoförlük yapılabiliyor.",
+      en: "I brought buses, metro, trams, Marmaray, ferries, minibuses and shared taxis onto one map: 1,204 lines and 427,000 trips. It works out from the timetable where every vehicle should be at any moment and gives door-to-door directions. You can also drive a car through the same city, or take a shift on a real line.",
+    },
+    technologies: [
+      "React 19",
+      "TypeScript",
+      "Three.js",
+      "MapLibre GL",
+      "deck.gl",
+      "Web Workers",
+      "Vite",
+      "PWA",
+      "Python",
+      "GitHub Actions",
+      "Firebase Hosting",
+    ],
+    liveUrl: "https://istanbul3dmap.web.app/",
+    githubUrl: "https://github.com/Kaandnz/istabulbusroute",
+    hue: 220,
+    caseStudy: {
+      overview: {
+        tr: "\"Nereden, saat kaçta, ne geçiyor?\" sorusuna haritada cevap veren bir site. Açık tarife verisini temizleyip tek yerde topladım; sefer saatleri, yol tarifi, ücret ve mekân araması aynı ekranda. Yakınlaşınca harita 3D şehre dönüşüyor, ışığı o saatin güneşinden geliyor. Araçlar canlı konumda değil, tarifeye göre olmaları gereken yerde duruyor ve site bunu açıkça yazıyor.",
+        en: "A site that answers \"where from, what time, which one?\" on a map. I cleaned the open timetable data and brought it together, so departures, directions, fares and place search share one screen. Zoom in and the map turns into a 3D city lit by the sun of that hour. Vehicles are shown where the timetable says they should be, not at a live position, and the site says so.",
+      },
+      challenge: {
+        tr: "Açık veri eksikti: İETT dosyasında durakların sırası var ama otobüsün geçtiği yol yok, saat olarak da yalnızca ilk ve son durak yazıyor. Metro, vapur ve minibüs ayrı kaynaklardan, ayrı biçimlerde geliyor. Bir de bunları sunucu ve ücretli servis kullanmadan, 427 bin sefer arasından telefonda yolculuk bulabilecek kadar hafif tutmak istedim.",
+        en: "The open data had gaps: the bus file lists stops in order but not the road between them, and gives times only for the first and last stop. Metro, ferries and minibuses come from separate sources in separate formats. I also wanted no server and no paid service, which meant finding a trip among 427,000 on the visitor's own phone.",
+      },
+      solution: {
+        tr: "Python ile yazdığım veri hattı durakları OpenStreetMap yollarına oturtuyor, süreleri o saatteki trafik verisiyle düzeltiyor ve bütün seferleri 4,7 MB'lık tek dosyaya sığdırıyor. Yol tarifi, haritayı bekletmeyen bir Web Worker'da çalışıyor: önce güzergâh zincirlerini çıkarıyor, sonra günün seferlerini bunlara yerleştiriyor. Sunuculu ilk sürümle 600 rastgele yolculukta karşılaştırdım, hepsi aynı çıktı. Şehri de tarayıcı kuruyor: bina izleri karolardan alınıp çatılı binalara dönüşüyor, simge yapılar ve araçlar kodla modelleniyor.",
+        en: "A data pipeline I wrote in Python fits stops to OpenStreetMap roads, corrects journey times with traffic data for that hour and packs every trip into a single 4.7 MB file. Directions run in a Web Worker so the map never waits: it first builds chains of routes, then places the day's trips on them. I compared it with my earlier server version on 600 random trips and all of them matched. The browser builds the city too: footprints from map tiles become buildings with roofs, while landmarks and vehicles are modelled in code.",
+      },
+      keyFeatures: {
+        tr: [
+          "Kapıdan kapıya yol tarifi: en çok iki aktarma, aktarma indirimli ücret, merdivensiz güzergâh ve yalnızca yetişilebilecek seferler",
+          "Saati sarınca tarifeye göre yolda olan 6 binden fazla aracın haritada akması, istenirse günün videosu",
+          "Seçilen yolculuğu 3D şehirde baştan sona izlemek ya da aynı sokaklarda arabayla kendin gitmek",
+          "On araç türünde şoförlük: otobüsten vapura, gerçek hatlarda durak durak",
+          "74 bin mekânda arama, bir saatte varılabilecek yerler, telefona kurulum, Türkçe ve İngilizce arayüz",
+        ],
+        en: [
+          "Door-to-door directions: up to two changes, fares with transfer discounts, step-free routes and only the departures you can still catch",
+          "Scrub the clock and watch 6,000+ vehicles move where the timetable puts them, or save the day as a video",
+          "Watch the chosen trip play out in the 3D city, or drive there yourself through the same streets",
+          "Take a shift in ten kinds of vehicle, from bus to ferry, stop by stop on real lines",
+          "Search across 74,000 places, see how far an hour takes you, install it on a phone, in Turkish or English",
+        ],
+      },
+      metrics: [
+        { label: { tr: "Hat", en: "Lines" }, value: { tr: "1.204", en: "1,204" } },
+        { label: { tr: "Sefer", en: "Trips" }, value: { tr: "427.324", en: "427,324" } },
+        { label: { tr: "Sunucu", en: "Server" }, value: { tr: "Yok", en: "None" } },
+      ],
+    },
+  },
+  {
     id: "sql-game",
     title: "SQL Studio",
     year: "2025",
